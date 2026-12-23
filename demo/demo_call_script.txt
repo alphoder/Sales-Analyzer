@@ -1,0 +1,44 @@
+Synthetic demo call. AI voices, fictional people and company.
+
+[00:01.0] Caller (Rahul): हेलो, नमस्ते! क्या मेरी बात सुनीता शर्मा जी से हो रही है?
+[00:04.6] Customer (Sunita): हाँ जी, बोल रही हूँ। आप कौन?
+[00:07.0] Caller (Rahul): मैम, मैं राहुल बोल रहा हूँ, सुरक्षा फर्स्ट इंश्योरेंस से। आपने हमारी website पर health insurance के लिए enquiry की थी।
+[00:14.2] Customer (Sunita): अच्छा हाँ, दो-तीन दिन पहले form भरा था। बताइए।
+[00:18.0] Caller (Rahul): जी मैम, thank you। सबसे पहले बताइए, ये policy आप सिर्फ अपने लिए देख रही हैं या पूरी family के लिए?
+[00:24.7] Customer (Sunita): पूरी family के लिए। मैं हूँ, मेरे husband हैं, और दो बच्चे हैं।
+[00:30.1] Caller (Rahul): बहुत बढ़िया। आप सबकी age क्या है मैम?
+[00:32.8] Customer (Sunita): मैं छियालीस की हूँ, husband उनचास के हैं। बेटी सत्रह की है और बेटा तेरह का।
+[00:39.4] Caller (Rahul): ठीक है। और अभी आपके पास कोई health insurance है?
+[00:42.6] Customer (Sunita): Husband की company से है, तीन लाख का। लेकिन पिछले साल मेरी सास hospital में थीं, तो bill ही पाँच लाख का आ गया। तब से लग रहा है कि ये काफी नहीं है।
+[00:53.7] Caller (Rahul): हाँ मैम, तीन लाख में आजकल कुछ नहीं होता। देखिए, मेरे पास आपके लिए best plan है। Family Health Plus, दस लाख का cover, पूरी family के लिए।
+[01:04.2] Customer (Sunita): अच्छा। और इसका premium कितना होगा?
+[01:07.0] Caller (Rahul): मैम, सिर्फ अट्ठाईस हज़ार रुपये साल का।
+[01:09.8] Customer (Sunita): अट्ठाईस हज़ार? ये तो काफी ज़्यादा है। मुझे एक और company ने बाईस हज़ार बताया था।
+[01:16.1] Caller (Rahul): अरे मैम, वो सब company बेकार हैं। उनका claim कभी pass नहीं होता। सस्ते के चक्कर में मत पड़िए।
+[01:22.4] Customer (Sunita): हम्म। लेकिन छह हज़ार का फ़र्क है। इसमें ऐसा क्या अलग मिल रहा है?
+[01:27.9] Caller (Rahul): मैम, इसमें सब कुछ cover है। Hospital, दवाई, operation, सब कुछ। आपको एक रुपया भी नहीं देना पड़ेगा।
+[01:35.5] Customer (Sunita): सब कुछ? एक बात बताइए, मेरे husband को diabetes है, चार साल से। वो भी cover होगा?
+[01:42.9] Caller (Rahul): हाँ हाँ मैम, बिल्कुल cover होगा। आप उसकी tension मत लीजिए।
+[01:46.5] Customer (Sunita): पहले दिन से? क्योंकि मैंने सुना था कि पुरानी बीमारी के लिए कुछ waiting period होता है।
+[01:52.4] Caller (Rahul): वो... हाँ मैम, थोड़ा बहुत waiting period होता है। लेकिन वो सब छोटी बातें हैं, policy document में लिखा रहता है।
+[01:59.7] Customer (Sunita): नहीं, ये छोटी बात नहीं है। मेरे लिए यही सबसे ज़रूरी है। कितने साल का waiting period है?
+[02:06.6] Caller (Rahul): मैम, मुझे exact check करना पड़ेगा। शायद दो या तीन साल। लेकिन claim की hundred percent guarantee है, वो मैं आपको बोल रहा हूँ।
+[02:15.0] Customer (Sunita): आप guarantee कैसे दे सकते हैं, जब आपको waiting period ही नहीं पता?
+[02:19.3] Caller (Rahul): मैम, मेरा भरोसा कीजिए। मैं रोज़ बीस policy करता हूँ, आज तक कोई problem नहीं आई।
+[02:25.1] Customer (Sunita): ठीक है। और hospital कौन से हैं? हम लखनऊ में रहते हैं, गोमती नगर में।
+[02:30.7] Caller (Rahul): लखनऊ में हमारे चालीस से ज़्यादा network hospital हैं मैम, सब cashless। गोमती नगर में भी हैं।
+[02:36.7] Customer (Sunita): ये अच्छी बात है। Cashless मुझे चाहिए, पिछली बार पैसे जुटाने में बहुत परेशानी हुई थी।
+[02:43.2] Caller (Rahul): बस तो फिर मैम, आज ही कर लेते हैं। ये offer सिर्फ आज रात तक है। कल से premium बढ़ जाएगा। मैं payment link भेज दूँ?
+[02:50.6] Customer (Sunita): नहीं नहीं, इतनी जल्दी नहीं। मुझे पहले अपने husband से बात करनी होगी।
+[02:55.6] Caller (Rahul): मैम, इसमें पूछना क्या है? आप खुद decide कर सकती हैं। बाद में सब लोग पछताते हैं।
+[03:01.2] Customer (Sunita): देखिए, हमारे घर में ऐसे फैसले हम साथ में लेते हैं। आप please ज़ोर मत दीजिए।
+[03:07.4] Caller (Rahul): Sorry मैम, sorry। मेरा वो मतलब नहीं था। आप आराम से बात कर लीजिए।
+[03:11.7] Customer (Sunita): ठीक है। मुझे plan ठीक लग रहा है, cover भी अच्छा है। बस diabetes वाली बात और premium clear होना चाहिए। क्या installment में दे सकते हैं?
+[03:21.6] Caller (Rahul): जी मैम, monthly option है। करीब चौबीस सौ रुपये महीना पड़ेगा।
+[03:25.8] Customer (Sunita): अच्छा, ये manage हो सकता है। आप मुझे सारी details WhatsApp पर भेज दीजिए। Waiting period, hospital की list, और monthly premium।
+[03:35.8] Caller (Rahul): बिल्कुल मैम। इसी number पर WhatsApp है?
+[03:38.3] Customer (Sunita): हाँ, इसी number पर। और कल शाम छह बजे के बाद call कीजिएगा, तब तक husband भी घर आ जाएँगे।
+[03:45.1] Caller (Rahul): ठीक है मैम, मैं कल शाम call करता हूँ। और details अभी भेज देता हूँ।
+[03:49.3] Customer (Sunita): और waiting period सही-सही पता करके बताइएगा, अंदाज़े से नहीं।
+[03:53.8] Caller (Rahul): जी मैम, पक्का। Thank you सुनीता जी, आपका दिन शुभ हो।
+[03:57.5] Customer (Sunita): Thank you, नमस्ते।

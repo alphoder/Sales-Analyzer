@@ -1,0 +1,28 @@
+import { after } from "next/server";
+import { UserError } from "@/lib/gemini";
+import { handler } from "@/lib/http";
+import { processCall } from "@/lib/pipeline";
+import { save, saveAudio, state } from "@/lib/store";
+import type { Call } from "@/lib/types";
+
+const MAX = 200 * 1024 * 1024;
+
+export const POST = handler(async (req) => {
+  const q = new URL(req.url).searchParams;
+  if (Number(req.headers.get("content-length")) > MAX) throw new UserError("File is larger than 200 MB.", 413);
+  const bytes = new Uint8Array(await req.arrayBuffer());
+  if (!bytes.length) throw new UserError("Choose a recording first.");
+  if (bytes.length > MAX) throw new UserError("File is larger than 200 MB.", 413);
+  const type = req.headers.get("content-type") ?? "";
+  const call: Call = {
+    id: crypto.randomUUID(), file: (q.get("file") || "recording").slice(0, 80), mime: /^(audio|video)\/[\w.+-]+$/.test(type) ? type : "application/octet-stream",
+    caller: (q.get("caller") || "").trim().slice(0, 60) || "Unassigned", created: Date.now(), status: "queued", error: null,
+    seconds: 0, language: "", transcribedBy: "", turns: [], analysis: null, previousScore: null, lead: null,
+    stage: "New", chat: [], draft: "", alert: null, optedOut: false,
+  };
+  saveAudio(call.id, bytes);
+  state().calls.unshift(call);
+  save();
+  after(() => processCall(call, false));
+  return Response.json({ id: call.id });
+});
