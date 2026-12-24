@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { close, open, write } from "./db.ts";
+import { close, dropAudio, getAudio, open, putAudio, write } from "./db.ts";
 import type { Call, State } from "./types.ts";
 
 // Runs only against a throwaway database: TEST_DATABASE_URL=postgres://localhost/scratch npm test
@@ -20,5 +20,10 @@ test("two servers share one database without undoing each other", { skip: !url }
   b.state.calls.unshift({ ...call("z", 3), status: "analysing" }); await write(b);
   c = await get();
   assert.deepEqual(c.state.calls.map((x) => [x.id, x.status]), [["z", "analysing"], ["y", "done"]]);
+  assert.equal(await getAudio("none"), undefined);
+  await putAudio("z", new Uint8Array([0, 255, 7]));
+  assert.deepEqual([...(await getAudio("z"))!], [0, 255, 7]);
+  await dropAudio("z");
+  assert.equal(await getAudio("z"), undefined);
   await close();
 });

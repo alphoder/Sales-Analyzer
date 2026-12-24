@@ -4,8 +4,9 @@ import os from "node:os";
 import path from "node:path";
 import demo from "../demo/calls.json";
 import { moveDates, openers } from "./agent";
-import { interrupted, open, write, type Session } from "./db";
+import { dropAudio, getAudio, interrupted, open, putAudio, write, type Session } from "./db";
 import { DEFAULT_FACTS, DEFAULT_PEOPLE, DEFAULT_RUBRIC, OLD_FACTS } from "./defaults";
+import { UserError } from "./gemini";
 import { DAY, iso } from "./rows";
 import type { Analysis, Call, State } from "./types";
 
@@ -23,11 +24,15 @@ const EMPTY = {
   person_marks: [], call_marks: [], asks: [], factors: [], lead_score: null, missing: [], to_hot: "", avoid: "", person: { style: "", priorities: "", worries: "", decides: "", approach: "" }, plan: [],
   story: "", turning: null, next_time: [], keep: "", drill: { title: "", text: "" }, objections: [], signals: [], followups: [], transfer: { happened: false, to: "" },
 };
+const OLD_NAME = /(?:Suraksha|सुरक्षा),? (?:First|फर्स्ट)(?: (?:Insurance|इंश्योरेंस|इन्शुरन्स))?/i;
 /** Fills fields that files saved by earlier versions do not have. */
 function upgrade(s: State) {
   if (s.facts === OLD_FACTS) s.facts = DEFAULT_FACTS;
   if (!s.people?.some((p) => p.reportsTo !== undefined)) s.people = DEFAULT_PEOPLE;
   for (const c of s.calls) {
+    // Demo calls saved before the company name was corrected.
+    const was = isDemo(c.id) && JSON.stringify(c);
+    if (was && OLD_NAME.test(was)) Object.assign(c, JSON.parse(was.replace(new RegExp(OLD_NAME, "g"), "SMC Insurance")), { turns: DEMOS.find((d) => d.id === c.id)!.turns });
     c.calledAt ??= c.created;
     c.silences ??= null;
     c.draftOptions ??= [];
@@ -89,13 +94,27 @@ export async function save() {
 }
 
 export const findCall = (id: string): Call | undefined => state().calls.find((c) => c.id === id);
-export const audioPath = (id: string) => (isDemo(id) ? path.join(process.cwd(), "demo", `${id}.mp3`) : path.join(DIR, id)); // ids are server-made UUIDs, checked with findCall first
+const audioPath = (id: string) => (isDemo(id) ? path.join(process.cwd(), "demo", `${id}.mp3`) : path.join(DIR, id)); // ids are server-made UUIDs, checked with findCall first
 export const removeCall = async (id: string) => {
-  if (!isDemo(id)) fs.rmSync(audioPath(id), { force: true });
+  if (!isDemo(id)) {
+    fs.rmSync(audioPath(id), { force: true });
+    if (process.env.DATABASE_URL) await dropAudio(id);
+  }
   state().calls = state().calls.filter((c) => c.id !== id);
   await save();
 };
-export const saveAudio = (id: string, bytes: Uint8Array) => {
+export async function saveAudio(id: string, bytes: Uint8Array) {
   fs.mkdirSync(DIR, { recursive: true });
   fs.writeFileSync(audioPath(id), bytes);
-};
+  if (process.env.DATABASE_URL && bytes.length <= 10 * 1024 * 1024) await putAudio(id, bytes);
+}
+/** The recording's path, after fetching it from the database if this server does not have the file. */
+export async function audioFile(id: string) {
+  const file = audioPath(id);
+  if (fs.existsSync(file)) return file;
+  const bytes = process.env.DATABASE_URL && (await getAudio(id));
+  if (!bytes) throw new UserError("This recording is kept on the computer it was added from.", 404);
+  fs.mkdirSync(DIR, { recursive: true });
+  fs.writeFileSync(file, bytes);
+  return file;
+}

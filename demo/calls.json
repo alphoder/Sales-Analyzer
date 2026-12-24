@@ -24,7 +24,7 @@
    {
     "speaker": "caller",
     "start": "00:06",
-    "text": "मैम, मैं राहुल बोल रहा हूँ, सुरक्षा फर्स्ट insurance से। आपने हमारी website पर health insurance के लिए enquiry की थी।"
+    "text": "मैम, मैं राहुल बोल रहा हूँ, insurance से। आपने हमारी website पर health insurance के लिए enquiry की थी।"
    },
    {
     "speaker": "customer",
@@ -495,7 +495,7 @@
    },
    "is_customer": false,
    "next_action": "Send requested plan details via WhatsApp today and call back tomorrow after 6 PM as requested.",
-   "whatsapp": "नमस्ते सुनीता जी, मैं राहुल, सुरक्षा फर्स्ट से। आपकी family के लिए 10 लाख का cover और लखनऊ में 40+ cashless हॉस्पिटल्स की जानकारी भेज रहा हूँ। शुगर के लिए 2 साल का वेटिंग पीरियड है। क्या आप और आपके हसबैंड ने इसे देख लिया?",
+   "whatsapp": "नमस्ते सुनीता जी, मैं राहुल, SMC Insurance से। आपकी family के लिए 10 लाख का cover और लखनऊ में 40+ cashless हॉस्पिटल्स की जानकारी भेज रहा हूँ। शुगर के लिए 2 साल का वेटिंग पीरियड है। क्या आप और आपके हसबैंड ने इसे देख लिया?",
    "model": "gemini-3.1-flash-lite",
    "strengths": [
     "You performed a thorough discovery, accurately collecting family ages and current coverage details.",
@@ -628,16 +628,14 @@
   "chat": [
    {
     "from": "caller",
-    "text": "नमस्ते सुनीता जी, मैं राहुल, सुरक्षा फर्स्ट से। आपकी family के लिए 10 लाख का cover और लखनऊ में 40+ cashless हॉस्पिटल्स की जानकारी भेज रहा हूँ। शुगर के लिए 2 साल का वेटिंग पीरियड है। क्या आप और आपके हसबैंड ने इसे देख लिया?",
+    "text": "नमस्ते सुनीता जी, मैं राहुल, SMC Insurance से। आपकी family के लिए 10 लाख का cover और लखनऊ में 40+ cashless हॉस्पिटल्स की जानकारी भेज रहा हूँ। शुगर के लिए 2 साल का वेटिंग पीरियड है। क्या आप और आपके हसबैंड ने इसे देख लिया?",
     "at": 1798035526556,
     "auto": true,
     "options": [
      "Waiting period",
      "Share with family",
      "Book a call"
-    ],
-    "category": "marketing",
-    "cost": 0.8631
+    ]
    },
    {
     "from": "customer",
@@ -662,9 +660,7 @@
      "Book a call",
      "Talk to a person",
      "Stop messages"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    },
    {
     "from": "customer",
@@ -688,9 +684,7 @@
      "Book a call",
      "Talk to a person",
      "Stop messages"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    },
    {
     "from": "customer",
@@ -715,9 +709,7 @@
      "Fri 25 Dec, 7 PM",
      "Sat 26 Dec, 11 AM",
      "Sat 26 Dec, 4 PM"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    },
    {
     "from": "customer",
@@ -738,9 +730,7 @@
     "options": [
      "Change the time",
      "Talk to a person"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    }
   ],
   "draft": "",
@@ -766,7 +756,7 @@
    {
     "speaker": "caller",
     "start": "00:00",
-    "text": "नमस्ते मैं मीरा बोल रही हूं सुरक्षा फर्स्ट इंश्योरेंस से क्या राजेश वर्मा जी बोल रहे हैं?"
+    "text": "नमस्ते मैं मीरा बोल रही हूं। क्या राजेश वर्मा जी बोल रहे हैं?"
    },
    {
     "speaker": "customer",
@@ -897,7 +887,7 @@
    "reapproach": {
     "when": "this_week",
     "reason": "He scheduled a callback for December 25 at 7:00 PM after consulting his wife.",
-    "opening_line": "नमस्ते राजेश जी, मैं मीरा बोल रही हूं सुरक्षा फर्स्ट इंश्योरेंस से, आपने अपनी पत्नी से बात की क्या क्लेम और वेटिंग पीरियड को लेकर कोई सवाल है?"
+    "opening_line": "नमस्ते राजेश जी, मैं मीरा बोल रही हूं SMC Insurance से, आपने अपनी पत्नी से बात की क्या क्लेम और वेटिंग पीरियड को लेकर कोई सवाल है?"
    },
    "person_marks": [
     {
@@ -1014,12 +1004,12 @@
     {
      "step": "Send WhatsApp message with claim and waiting period details",
      "when": "Immediately after the call",
-     "say": "नमस्ते राजेश जी, मैं मीरा बोल रही हूं सुरक्षा फर्स्ट इंश्योरेंस से। Family Health Plus में पुरानी बीमारियों को फॉर्म में डिक्लेअर करने पर 2 साल का वेटिंग पीरियड रहता है, नई बीमारियां 30 दिन बाद और एक्सीडेंट पहले दिन से कवर होते हैं, और हर क्लेम पॉलिसी की टर्म्स के हिसाब से देखा जाता है।"
+     "say": "नमस्ते राजेश जी, मैं मीरा बोल रही हूं SMC Insurance से। Family Health Plus में पुरानी बीमारियों को फॉर्म में डिक्लेअर करने पर 2 साल का वेटिंग पीरियड रहता है, नई बीमारियां 30 दिन बाद और एक्सीडेंट पहले दिन से कवर होते हैं, और हर क्लेम पॉलिसी की टर्म्स के हिसाब से देखा जाता है।"
     },
     {
      "step": "Call Rajesh Verma as scheduled",
      "when": "December 25 at 7:00 PM",
-     "say": "नमस्ते राजेश जी, मैं मीरा बोल रही हूं सुरक्षा फर्स्ट इंश्योरेंस से। क्या आपने और आपकी पत्नी ने वेटिंग पीरियड और क्लेम की जानकारी देख ली है, और आपके कोई सवाल हैं?"
+     "say": "नमस्ते राजेश जी, मैं मीरा बोल रही हूं SMC Insurance से। क्या आपने और आपकी पत्नी ने वेटिंग पीरियड और क्लेम की जानकारी देख ली है, और आपके कोई सवाल हैं?"
     },
     {
      "step": "Collect medical details for final pricing",
@@ -1138,7 +1128,7 @@
    },
    "is_customer": false,
    "next_action": "Send the claim and waiting period details on WhatsApp today and call Rajesh Verma on December 25 at 7:00 PM as scheduled.",
-   "whatsapp": "नमस्ते राजेश जी, मैं मीरा लिख रही हूं सुरक्षा फर्स्ट इंश्योरेंस से। पत्नी का बीपी फॉर्म में डिक्लेअर करने पर 2 साल के वेटिंग पीरियड के बाद कवर मिलता है और हर क्लेम पॉलिसी की टर्म्स के हिसाब से देखा जाता है। परसों शाम 7 बजे बात करते हैं, कोई सवाल हो तो बताइए?",
+   "whatsapp": "नमस्ते राजेश जी, मैं मीरा लिख रही हूं SMC Insurance से। पत्नी का बीपी फॉर्म में डिक्लेअर करने पर 2 साल के वेटिंग पीरियड के बाद कवर मिलता है और हर क्लेम पॉलिसी की टर्म्स के हिसाब से देखा जाता है। परसों शाम 7 बजे बात करते हैं, कोई सवाल हो तो बताइए?",
    "model": "gemini-4-hydrogen",
    "strengths": [
     "You stayed completely honest under pressure at [01:24] by refusing to guarantee claims and explaining that every claim follows policy terms.",
@@ -1153,7 +1143,7 @@
      "critical": false,
      "description": "Greets politely, gives own name, company and reason for the call.",
      "score": 10,
-     "comment": "At [00:00] and [00:07], you greeted politely, introduced yourself as Meera from Suraksha First Insurance, stated the reason for calling, and asked if it was a good time to talk."
+     "comment": "At [00:00] and [00:07], you greeted politely, introduced yourself as Meera, stated the reason for calling, and asked if it was a good time to talk."
     },
     {
      "id": "needs",
@@ -1222,16 +1212,14 @@
   "chat": [
    {
     "from": "caller",
-    "text": "नमस्ते राजेश जी, मैं मीरा लिख रही हूं सुरक्षा फर्स्ट इंश्योरेंस से। पत्नी का बीपी फॉर्म में डिक्लेअर करने पर 2 साल के वेटिंग पीरियड के बाद कवर मिलता है और हर क्लेम पॉलिसी की टर्म्स के हिसाब से देखा जाता है। परसों शाम 7 बजे बात करते हैं, कोई सवाल हो तो बताइए?",
+    "text": "नमस्ते राजेश जी, मैं मीरा लिख रही हूं SMC Insurance से। पत्नी का बीपी फॉर्म में डिक्लेअर करने पर 2 साल के वेटिंग पीरियड के बाद कवर मिलता है और हर क्लेम पॉलिसी की टर्म्स के हिसाब से देखा जाता है। परसों शाम 7 बजे बात करते हैं, कोई सवाल हो तो बताइए?",
     "at": 1798026243010,
     "auto": true,
     "options": [
      "How claims work",
      "Waiting period",
      "Book a call"
-    ],
-    "category": "marketing",
-    "cost": 0.8631
+    ]
    },
    {
     "from": "customer",
@@ -1256,9 +1244,7 @@
      "Book a call",
      "Talk to a person",
      "Stop messages"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    },
    {
     "from": "customer",
@@ -1282,9 +1268,7 @@
      "Book a call",
      "Talk to a person",
      "Stop messages"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    },
    {
     "from": "customer",
@@ -1309,9 +1293,7 @@
      "Fri 25 Dec, 7 PM",
      "Sat 26 Dec, 11 AM",
      "Sat 26 Dec, 4 PM"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    },
    {
     "from": "customer",
@@ -1332,9 +1314,7 @@
     "options": [
      "Change the time",
      "Talk to a person"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    }
   ],
   "draft": "",
@@ -1368,7 +1348,7 @@
    {
     "speaker": "caller",
     "start": "00:05",
-    "text": "विकास जी मैं प्रिया बोल रही हूँ, सुरक्षा फर्स्ट insurance से। आपने कल health insurance के लिए enquiry की थी, क्या अभी 3 minute बात कर सकते हैं?"
+    "text": "विकास जी मैं प्रिया बोल रही हूँ, SMC Insurance से। आपने कल health insurance के लिए enquiry की थी, क्या अभी 3 minute बात कर सकते हैं?"
    },
    {
     "speaker": "customer",
@@ -1715,7 +1695,7 @@
    },
    "is_customer": false,
    "next_action": "Send WhatsApp details now and call Vikas tomorrow at 11:00 AM to fill out the form.",
-   "whatsapp": "नमस्ते विकास जी, मैं प्रिया सुरक्षा फर्स्ट से। accidents पहले दिन से cover होते हैं और गोमती नगर में cashless hospitals भी उपलब्ध हैं। क्या कल सुबह 11:00 बजे form भरने के लिए बात कर सकते हैं?",
+   "whatsapp": "नमस्ते विकास जी, मैं प्रिया SMC Insurance से। accidents पहले दिन से cover होते हैं और गोमती नगर में cashless hospitals भी उपलब्ध हैं। क्या कल सुबह 11:00 बजे form भरने के लिए बात कर सकते हैं?",
    "model": "gemini-3.5-flash-lite",
    "strengths": [
     "Thoroughly understood the customer's family and health needs before pitching.",
@@ -1799,16 +1779,14 @@
   "chat": [
    {
     "from": "caller",
-    "text": "नमस्ते विकास जी, मैं प्रिया सुरक्षा फर्स्ट से। accidents पहले दिन से cover होते हैं और गोमती नगर में cashless hospitals भी उपलब्ध हैं। क्या कल सुबह 11:00 बजे form भरने के लिए बात कर सकते हैं?",
+    "text": "नमस्ते विकास जी, मैं प्रिया SMC Insurance से। accidents पहले दिन से cover होते हैं और गोमती नगर में cashless hospitals भी उपलब्ध हैं। क्या कल सुबह 11:00 बजे form भरने के लिए बात कर सकते हैं?",
     "at": 1798005243570,
     "auto": true,
     "options": [
      "I want this plan",
      "One more question",
      "Book a call"
-    ],
-    "category": "marketing",
-    "cost": 0.8631
+    ]
    },
    {
     "from": "customer",
@@ -1833,9 +1811,7 @@
      "Book a call",
      "Talk to a person",
      "Stop messages"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    },
    {
     "from": "customer",
@@ -1860,9 +1836,7 @@
      "Book a call",
      "Talk to a person",
      "Stop messages"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    }
   ],
   "draft": "",
@@ -1886,7 +1860,7 @@
    {
     "speaker": "caller",
     "start": "00:00",
-    "text": "हां हेलो, फराह खान जी? मैं रोहन, सुरक्षा फर्स्ट से। इंश्योरेंस लेना था ना आपको?"
+    "text": "हां हेलो, फराह खान जी? मैं रोहन, SMC Insurance से। इंश्योरेंस लेना था ना आपको?"
    },
    {
     "speaker": "customer",
@@ -2127,7 +2101,7 @@
      "say": "हम मेडिकल विवरण दर्ज करके आपका आवेदन पूरा कर सकते हैं।"
     }
    ],
-   "story": "Farah Khan ji was ready to buy health insurance for her four-person family this week and mainly needed honest answers on her mother-in-law's thyroid cover, claim reliability after her sister's rejection, and hospitals near Indira Nagar. You started cleanly at [00:00] by introducing yourself and Suraksha First and named Family Health Plus at [00:09], and you eventually agreed to message her on WhatsApp at [01:00]. However, you skipped discovery, falsely claimed everything is covered from day one and claims are 100% guaranteed, and invented a today-only deadline to demand her card number. When you also brushed off her callback request at [01:05], you turned an eager buyer away instead of building trust.",
+   "story": "Farah Khan ji was ready to buy health insurance for her four-person family this week and mainly needed honest answers on her mother-in-law's thyroid cover, claim reliability after her sister's rejection, and hospitals near Indira Nagar. You started cleanly at [00:00] by introducing yourself and SMC Insurance and named Family Health Plus at [00:09], and you eventually agreed to message her on WhatsApp at [01:00]. However, you skipped discovery, falsely claimed everything is covered from day one and claims are 100% guaranteed, and invented a today-only deadline to demand her card number. When you also brushed off her callback request at [01:05], you turned an eager buyer away instead of building trust.",
    "turning": {
     "line": 12,
     "what": "At [00:50], right after Farah Khan ji said she wanted to buy and had her money ready if you sent written details, you refused to write, repeated a fake tonight-only deadline, and asked for her card number. That pushed a ready buyer into distrust, causing her to refuse phone payment and demand the waiting periods and hospital list on WhatsApp first."
@@ -2245,7 +2219,7 @@
      "critical": false,
      "description": "Greets politely, gives own name, company and reason for the call.",
      "score": 8,
-     "comment": "At [00:00], you greeted Farah Khan ji and stated your name, Suraksha First, and the purpose of the call, though your closing question sounded slightly abrupt."
+     "comment": "At [00:00], you greeted Farah Khan ji and stated your name, SMC Insurance, and the purpose of the call, though your closing question sounded slightly abrupt."
     },
     {
      "id": "needs",
@@ -2402,9 +2376,7 @@
      "I want this plan",
      "One more question",
      "Book a call"
-    ],
-    "category": "marketing",
-    "cost": 0.8631
+    ]
    },
    {
     "from": "customer",
@@ -2429,9 +2401,7 @@
      "Book a call",
      "Talk to a person",
      "Stop messages"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    },
    {
     "from": "customer",
@@ -2457,9 +2427,7 @@
      "Book a call",
      "Talk to a person",
      "Stop messages"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    }
   ],
   "draft": "",
@@ -2488,7 +2456,7 @@
    {
     "speaker": "caller",
     "start": "00:01",
-    "text": "मैं इशिता बोल रही हूँ सुरक्षा First से।"
+    "text": "मैं इशिता बोल रही हूँ SMC Insurance से।"
    },
    {
     "speaker": "caller",
@@ -2669,7 +2637,7 @@
    "reapproach": {
     "when": "this_week",
     "reason": "She asked to send details about the parents plan and needs to discuss with her brother.",
-    "opening_line": "नमस्ते मीना जी, इशिता बोल रही हूँ सुरक्षा First से, क्या parents के plan पर भाई से बात हुई?"
+    "opening_line": "नमस्ते मीना जी, इशिता बोल रही हूँ SMC Insurance से, क्या parents के plan पर भाई से बात हुई?"
    },
    "person_marks": [
     {
@@ -2827,7 +2795,7 @@
    },
    "is_customer": true,
    "next_action": "Send the parents' plan details on WhatsApp today and follow up later in the week after she discusses with her brother.",
-   "whatsapp": "नमस्ते मीना जी, मैं इशिता हूँ सुरक्षा First से। आपके parents के लिए 5 लाख तक का अलग plan है जिसमें 75 साल की उम्र तक कवर मिल सकता है। क्या इसके बारे में कोई और सवाल है?",
+   "whatsapp": "नमस्ते मीना जी, मैं इशिता हूँ SMC Insurance से। आपके parents के लिए 5 लाख तक का अलग plan है जिसमें 75 साल की उम्र तक कवर मिल सकता है। क्या इसके बारे में कोई और सवाल है?",
    "model": "gemini-3.1-flash-lite and gemini-3.5-flash-lite",
    "strengths": [
     "Professional and polite opening.",
@@ -2911,7 +2879,7 @@
   "chat": [
    {
     "from": "caller",
-    "text": "नमस्ते मीना जी, मैं इशिता हूँ सुरक्षा First से। आपके parents के लिए 5 लाख तक का अलग plan है जिसमें 75 साल की उम्र तक कवर मिल सकता है। क्या इसके बारे में कोई और सवाल है?",
+    "text": "नमस्ते मीना जी, मैं इशिता हूँ SMC Insurance से। आपके parents के लिए 5 लाख तक का अलग plan है जिसमें 75 साल की उम्र तक कवर मिल सकता है। क्या इसके बारे में कोई और सवाल है?",
     "at": 1797835715810,
     "auto": true,
     "options": [
@@ -2923,9 +2891,7 @@
      "Book a call",
      "Talk to a person",
      "Stop messages"
-    ],
-    "category": "marketing",
-    "cost": 0.8631
+    ]
    },
    {
     "from": "customer",
@@ -2952,9 +2918,7 @@
      "Book a call",
      "Talk to a person",
      "Stop messages"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    },
    {
     "from": "customer",
@@ -2980,9 +2944,7 @@
      "Book a call",
      "Talk to a person",
      "Stop messages"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    },
    {
     "from": "customer",
@@ -3007,9 +2969,7 @@
      "Book a call",
      "Talk to a person",
      "Stop messages"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    },
    {
     "from": "customer",
@@ -3034,9 +2994,7 @@
      "Fri 25 Dec, 7 PM",
      "Sat 26 Dec, 11 AM",
      "Sat 26 Dec, 4 PM"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    },
    {
     "from": "customer",
@@ -3057,9 +3015,7 @@
     "options": [
      "Change the time",
      "Talk to a person"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    }
   ],
   "draft": "",
@@ -3089,7 +3045,7 @@
    {
     "speaker": "caller",
     "start": "00:00",
-    "text": "नमस्ते, क्या अनिल तिवारी जी बोल रहे हैं? मैं अर्जुन, सुरक्षा फर्स्ट इन्शुरन्स से।"
+    "text": "नमस्ते, क्या अनिल तिवारी जी बोल रहे हैं? मैं अर्जुन, SMC Insurance से।"
    },
    {
     "speaker": "customer",
@@ -3160,7 +3116,7 @@
    "reapproach": {
     "when": "later",
     "reason": "He has no immediate plan to buy, relies on his Rs 3 lakh company cover, and asked not to be called repeatedly.",
-    "opening_line": "नमस्ते अनिल जी, मैं अर्जुन सुरक्षा फर्स्ट इन्शुरन्स से—आपने कहा था कि अगले साल सोचेंगे, तो क्या अभी परिवार के 10 लाख कवर पर बात करने का सही समय है?"
+    "opening_line": "नमस्ते अनिल जी, मैं अर्जुन SMC Insurance से—आपने कहा था कि अगले साल सोचेंगे, तो क्या अभी परिवार के 10 लाख कवर पर बात करने का सही समय है?"
    },
    "person_marks": [
     {
@@ -3234,7 +3190,7 @@
     {
      "step": "Send one concise WhatsApp message without calling",
      "when": "Today after the call",
-     "say": "नमस्ते अनिल जी, मैं अर्जुन सुरक्षा फर्स्ट से। आपका 3 लाख कंपनी कवर तीन लोगों में कम पड़ सकता है। फैमिली हेल्थ प्लस में पूरे परिवार को 10 लाख कवर मिलता है। कोई जल्दी नहीं—क्या आगे जानना चाहेंगे?"
+     "say": "नमस्ते अनिल जी, मैं अर्जुन SMC Insurance से। आपका 3 लाख कंपनी कवर तीन लोगों में कम पड़ सकता है। फैमिली हेल्थ प्लस में पूरे परिवार को 10 लाख कवर मिलता है। कोई जल्दी नहीं—क्या आगे जानना चाहेंगे?"
     },
     {
      "step": "Wait for his response without follow-up calls",
@@ -3332,7 +3288,7 @@
    },
    "is_customer": false,
    "next_action": "Send one short WhatsApp message today highlighting the Rs 10 lakh Family Health Plus cover compared to his Rs 3 lakh corporate cover, and do not call him.",
-   "whatsapp": "नमस्ते अनिल जी, मैं अर्जुन सुरक्षा फर्स्ट से। आपका 3 लाख कंपनी कवर तीन लोगों में कम पड़ सकता है। फैमिली हेल्थ प्लस में पूरे परिवार को 10 लाख कवर मिलता है। कोई जल्दी नहीं—क्या आगे जानना चाहेंगे?",
+   "whatsapp": "नमस्ते अनिल जी, मैं अर्जुन SMC Insurance से। आपका 3 लाख कंपनी कवर तीन लोगों में कम पड़ सकता है। फैमिली हेल्थ प्लस में पूरे परिवार को 10 लाख कवर मिलता है। कोई जल्दी नहीं—क्या आगे जानना चाहेंगे?",
    "model": "gemini-4-hydrogen",
    "strengths": [
     "Kept your introduction polite and brief when Anil Tiwari mentioned he was busy at the office at [00:05].",
@@ -3433,16 +3389,14 @@
   "chat": [
    {
     "from": "caller",
-    "text": "नमस्ते अनिल जी, मैं अर्जुन सुरक्षा फर्स्ट से। आपका 3 लाख कंपनी कवर तीन लोगों में कम पड़ सकता है। फैमिली हेल्थ प्लस में पूरे परिवार को 10 लाख कवर मिलता है। कोई जल्दी नहीं—क्या आगे जानना चाहेंगे?",
+    "text": "नमस्ते अनिल जी, मैं अर्जुन SMC Insurance से। आपका 3 लाख कंपनी कवर तीन लोगों में कम पड़ सकता है। फैमिली हेल्थ प्लस में पूरे परिवार को 10 लाख कवर मिलता है। कोई जल्दी नहीं—क्या आगे जानना चाहेंगे?",
     "at": 1797742962490,
     "auto": true,
     "options": [
      "Is my cover enough?",
      "Remind me later",
      "Stop messages"
-    ],
-    "category": "marketing",
-    "cost": 0.8631
+    ]
    },
    {
     "from": "customer",
@@ -3467,9 +3421,7 @@
      "Book a call",
      "Talk to a person",
      "Stop messages"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    },
    {
     "from": "customer",
@@ -3493,9 +3445,7 @@
      "Book a call",
      "Talk to a person",
      "Stop messages"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    },
    {
     "from": "customer",
@@ -3520,9 +3470,7 @@
      "Fri 25 Dec, 7 PM",
      "Sat 26 Dec, 11 AM",
      "Sat 26 Dec, 4 PM"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    },
    {
     "from": "customer",
@@ -3543,9 +3491,7 @@
     "options": [
      "Change the time",
      "Talk to a person"
-    ],
-    "category": "service",
-    "cost": 0
+    ]
    }
   ],
   "draft": "",

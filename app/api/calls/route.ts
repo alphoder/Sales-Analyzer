@@ -22,10 +22,10 @@ export const POST = handler(async (req, _ctx, { me }) => {
   const call: Call = {
     id: crypto.randomUUID(), file: (q.get("file") || "recording").slice(0, 80), mime: /^(audio|video)\/[\w.+-]+$/.test(type) ? type : "application/octet-stream",
     caller, created: Date.now(), calledAt, status: "queued", error: null,
-    seconds: 0, language: "", transcribedBy: "", turns: [], silences: null, analysis: null, previousScore: null, lead: null,
+    seconds: Math.max(0, Number(q.get("seconds")) || 0), language: "", transcribedBy: "", turns: [], silences: null, analysis: null, previousScore: null, lead: null,
     stage: "New", chat: [], draft: "", draftOptions: [], alert: null, optedOut: false,
   };
-  saveAudio(call.id, bytes);
+  await saveAudio(call.id, bytes);
   state().calls.unshift(call);
   await save();
   after(() => processCall(call, false));

@@ -7,7 +7,6 @@ import { DEFAULT_PEOPLE, DEFAULT_RUBRIC } from "./defaults.ts";
 import { compare, csv, DAY, FILTERS, inPeriod, matching, speech, talkShare, team, timeline, verdict } from "./rows.ts";
 import { sampleRows } from "./test-rows.ts";
 import type { Call, Intel, State, Turn } from "./types.ts";
-import { categorise, monthlyCost, priceOf } from "./waba.ts";
 
 const turns: Turn[] = [{ speaker: "caller", start: "0:00", text: "a" }, { speaker: "customer", start: "0:06", text: "b" }];
 
@@ -40,13 +39,6 @@ test("a question answered with a mistake is not answered", () => {
 test("the lead category follows the lead score", () => {
   const kind = (n: number, category = "cold") => { const a = cleanIntel({ customer: { existing_cover: "" }, competitor: "", asks: [], person_marks: [], factors: ["need", "interest", "budget", "authority", "timing"].map((id) => ({ id, score: n, line: 0, reason: "" })), plan: [], lead: { category, reason: "" }, objections: [], signals: [], followups: [], reapproach: {} } as unknown as Intel, turns); return [a.lead_score, a.lead.category, a.factors[0].line]; };
   assert.deepEqual([kind(99), kind(15), kind(14), kind(9), kind(8), kind(20, "not_interested")], [[100, "hot", -1], [75, "hot", -1], [70, "warm", -1], [45, "warm", -1], [40, "cold", -1], [100, "not_interested", -1]]);
-});
-
-test("messages are priced by Meta's rules", () => {
-  const now = Date.now(), from = (hours: number) => [{ from: "customer" as const, text: "hi", at: now - hours * 3_600_000 }];
-  assert.deepEqual([categorise([], now), categorise(from(23), now), categorise(from(25), now)], ["marketing", "service", "marketing"]);
-  assert.deepEqual([priceOf("service", 999), priceOf("service", 1000), priceOf("marketing", 0)], [0, 0.115, 0.8631]);
-  assert.equal(monthlyCost(10_000, 3, 1).total.toFixed(2), "11966.00");
 });
 
 test("talk numbers and pass rules", () => {

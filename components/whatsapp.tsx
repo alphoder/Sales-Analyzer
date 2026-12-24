@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { BOOK, BOOKED, hookOf, INTENTS, isList, PERSON, POLICY, segmentOf, SEGMENTS, type Segment } from "@/lib/agent";
 import { verdict } from "@/lib/rows";
 import type { Call } from "@/lib/types";
-import { categorise, GUIDE, priceOf, rupees } from "@/lib/waba";
 import { LeadTag, nameOf, useStore } from "./shell";
 
 // What the customer does in the demo is scripted. The app and the AI answer for real.
@@ -26,7 +25,7 @@ const QUICK: Record<Segment, string[]> = {
 };
 
 export function WhatsApp({ call, wide }: { call: Call; wide?: boolean }) {
-  const { post, toast, serviceSent } = useStore();
+  const { post, toast } = useStore();
   const [step, setStep] = useState(-1); // next scripted reply, -1 when the demo is not playing
   const [incoming, setIncoming] = useState(""), [waiting, setWaiting] = useState(false);
   const off = call.optedOut || call.lead?.category === "not_interested";
@@ -49,8 +48,6 @@ export function WhatsApp({ call, wide }: { call: Call; wide?: boolean }) {
     return () => clearTimeout(t);
   });
 
-  const next = categorise(call.chat, Date.now()), price = priceOf(next, serviceSent), label = (c: string) => GUIDE.find((g) => g.category === c)!.name;
-  const sent = call.chat.filter((m) => m.from === "caller"), spent = sent.reduce((n, m) => n + (m.cost ?? 0), 0);
   // The agent answers by itself. A customer message still waiting is a price, a claim, a complaint, or one the AI could not answer.
   const needsYou = !off && !waiting && last?.from === "customer";
   return (
@@ -66,8 +63,6 @@ export function WhatsApp({ call, wide }: { call: Call; wide?: boolean }) {
             : <>{!last && <button className="btn primary" disabled={waiting || off || !call.draft} onClick={open}><SendHorizontal size={13} />Send first message</button>}<button className={`btn ${last ? "primary" : ""}`} disabled={waiting || off || !call.draft && !last} onClick={async () => { if (!last || await act("restart")) setStep(0); }}><Play size={13} />Play demo chat</button></>}
           {call.chat.length > 0 && !playing && <button className="btn" disabled={waiting} onClick={() => act("restart")}><RotateCcw size={13} />Clear chat</button>}
         </div>
-        <div className="costs"><div><span className="mute small">Next message</span><b>{label(next)}, {price ? rupees(price, 4) : "free"}</b><span className="small mute">{next === "service" ? "They wrote in the last 24 hours, so this is a normal reply." : "We are writing first, so this needs an approved template."}</span></div>
-          <div><span className="mute small">This chat so far</span><b>{rupees(spent, 4)}</b><span className="small mute">{sent.length} sent, customer replies are free</span></div></div>
         {last && !call.optedOut && !playing && <div className="stack" style={{ borderTop: "1px solid hsl(var(--line))", paddingTop: 16, gap: 10 }}>
           <p>You are the customer on the phone. Tap an option or type a message. You can also try:</p>
           <div className="row">{QUICK[kind].map((t) => <button key={t} className="btn sm" disabled={waiting} onClick={() => say(t)}>{t}</button>)}</div></div>}
@@ -124,7 +119,7 @@ function Phone({ call, incoming, sending, say }: { call: Call; incoming: string;
       <div className="phone-chat" ref={box} aria-live="polite">
         {!call.chat.length && !incoming && <p className="phone-note">No messages yet</p>}
         {call.chat.map((m, i) => (
-          <div key={i} className={`bubble ${m.from}`}>{m.text}<span>{m.from === "caller" && m.category && <em>{m.category === "service" ? "Service" : "Marketing"} {m.cost ? rupees(m.cost, 2) : "free"}</em>}{m.from === "caller" && (m.auto ? "Sent by AI" : "Approved")} {time(m.at)}{m.from === "caller" && <CheckCheck size={13} />}</span></div>))}
+          <div key={i} className={`bubble ${m.from}`}>{m.text}<span>{m.from === "caller" && (m.auto ? "Sent by AI" : "Approved")} {time(m.at)}{m.from === "caller" && <CheckCheck size={13} />}</span></div>))}
         {options.length > 0 && <div className="taps" role="group" aria-label="Options the customer can tap">{many ? <button disabled={!say} aria-expanded={open} onClick={() => setOpen(true)}><List size={14} />Choose an option</button> : options.map((o) => <button key={o} disabled={!say} onClick={() => tap(o)}><Reply size={14} />{o}</button>)}</div>}
         {incoming && <><div className="bubble customer">{incoming}<span>{time(Date.now())}</span></div><div className="bubble caller typing" aria-label="Writing a reply"><i /><i /><i /></div></>}
       </div>

@@ -1,4 +1,3 @@
-import type { Category } from "./waba.ts";
 
 export type LeadKind = "hot" | "warm" | "cold" | "not_interested";
 export type Turn = { speaker: "caller" | "customer"; start: string; text: string };
@@ -36,7 +35,7 @@ export type Call = {
   status: "queued" | "transcribing" | "analysing" | "done" | "error" | "not_connected";
   seconds: number; language: string; transcribedBy: string; turns: Turn[]; silences: { start: number; seconds: number }[] | null;
   analysis: Analysis | null; previousScore: number | null; lead: Lead | null;
-  stage: string; chat: { from: "caller" | "customer"; text: string; at: number; auto?: boolean; category?: Category; cost?: number; options?: string[]; read?: Read }[]; draft: string; draftOptions: string[]; alert: string | null; optedOut: boolean;
+  stage: string; chat: { from: "caller" | "customer"; text: string; at: number; auto?: boolean; options?: string[]; read?: Read }[]; draft: string; draftOptions: string[]; alert: string | null; optedOut: boolean;
   policy?: { plan: string; cover: string; members: number; renews: string }; // set for people who already bought
 };
 /** How the agent understood one customer message, and what it did about it. */

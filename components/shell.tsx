@@ -1,5 +1,5 @@
 "use client";
-import { ArrowLeftRight, AudioLines, Bell, BookOpen, CalendarCheck, CalendarDays, ChartColumn, ClipboardCheck, CirclePlus, Flame, Lightbulb, ListChecks, MessageCircle, Mic, Monitor, Moon, Phone, PhoneForwarded, Repeat, Server, Sun, UserCog, Users, UsersRound, VolumeX, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, AudioLines, Bell, BookOpen, CalendarCheck, CalendarDays, ChartColumn, ClipboardCheck, CirclePlus, Flame, Lightbulb, ListChecks, MessageCircle, Mic, Monitor, Moon, Phone, PhoneForwarded, Server, Sun, UserCog, Users, UsersRound, VolumeX, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, Fragment, useCallback, useContext, useEffect, useRef, useState } from "react";
@@ -13,11 +13,11 @@ type NavLink = readonly [href: string, label: string, icon: LucideIcon];
 const FOLLOW: NavLink[] = [["/calendar", "Calendar", CalendarDays], ["/reapproach", "Re-approach", PhoneForwarded], ["/followups", "Follow-ups", CalendarCheck], ["/whatsapp", "WhatsApp", MessageCircle]];
 const STAFF: [string, NavLink[]][] = [
   ["WORKSPACE", [["/dashboard", "Overview", ChartColumn], ["/team", "People", UsersRound], ["/", "Calls", Mic], ["/leads", "Leads", Users], ...FOLLOW]],
-  ["QUALITY", [["/loop", "Coaching Loop", Repeat], ["/insights", "Customer Insights", Lightbulb], ["/dead-air", "Dead Air", VolumeX], ["/transfers", "Call Transfers", ArrowLeftRight]]],
+  ["QUALITY", [["/insights", "Customer Insights", Lightbulb], ["/dead-air", "Dead Air", VolumeX], ["/transfers", "Call Transfers", ArrowLeftRight]]],
   ["SETUP", [["/new", "Add a Call", CirclePlus], ["/rules", "Scoring Rules", ListChecks], ["/facts", "Product Facts", BookOpen]]],
 ];
 const NAV: Record<Role, [string, NavLink[]][]> = {
-  caller: [["MY WORK", [["/dashboard", "My Dashboard", ChartColumn], ["/", "My Calls", Mic], ["/leads", "My Leads", Users], ...FOLLOW, ["/loop", "Coaching Loop", Repeat], ["/new", "Add a Call", CirclePlus]]]],
+  caller: [["MY WORK", [["/dashboard", "My Dashboard", ChartColumn], ["/", "My Calls", Mic], ["/leads", "My Leads", Users], ...FOLLOW, ["/new", "Add a Call", CirclePlus]]]],
   manager: STAFF,
   // Admins run the company: they compare floors and managers and set things up. Coaching and chasing leads belong to managers.
   admin: [["COMPANY", [["/dashboard", "Company Overview", ChartColumn], ["/team", "Managers & Callers", UsersRound], ["/", "All Calls", Mic], ["/leads", "All Leads", Users], ["/insights", "Customer Insights", Lightbulb]]], STAFF[2], ["SYSTEM", [["/approvals", "Approvals", ClipboardCheck], ["/system", "System Health", Server], ["/people", "Access & Mapping", UserCog], ["/recordings", "Recordings", AudioLines]]]],
@@ -25,7 +25,7 @@ const NAV: Record<Role, [string, NavLink[]][]> = {
 const allowed = (role: Role, path: string) =>
   NAV[role].some(([, links]) => links.some(([href]) => href === path)) || path.startsWith("/calls/") || path === "/account";
 
-type Seen = Pick<State, "calls" | "rubric" | "facts" | "people" | "changes"> & { me: Person; real: Person; serviceSent: number; withPassword?: string[] };
+type Seen = Pick<State, "calls" | "rubric" | "facts" | "people" | "changes"> & { me: Person; real: Person; withPassword?: string[] };
 type Ctx = Seen & { rows: Row[]; filters: Filters; setFilters: (f: Filters) => void; refresh: () => Promise<void>; leave: () => Promise<unknown>; post: (path: string, body?: unknown) => Promise<void>; toast: (t: string) => void };
 const Store = createContext<Ctx | null>(null);
 export const useStore = () => useContext(Store)!;
@@ -40,7 +40,7 @@ export async function api<T = unknown>(path: string, init?: RequestInit): Promis
   const res = await fetch(path, { ...init, headers: { ...init?.headers, "x-view-as": localStorage.viewer ?? "" } }).catch(() => { throw new Error("The server is not running."); });
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && path !== "/api/session") { dispatchEvent(new Event("signed-out")); throw new SignedOut(data.error); }
-  if (!res.ok) throw new Error(data.error ?? "Something went wrong.");
+  if (!res.ok) throw new Error(data.error ?? (res.status === 413 ? "This file is too large for the web link. Use an MP3 under 4 MB." : "Something went wrong."));
   return data;
 }
 

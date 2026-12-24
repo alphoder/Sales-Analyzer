@@ -59,4 +59,13 @@ export async function write(s: Session) {
   for (const key of s.saved.keys()) if (!now.has(key)) await pool().query("delete from sales_analyzer where key = $1", [key]);
   s.saved = now;
 }
+const AUDIO = "create table if not exists sales_audio (key text primary key, data bytea not null)";
+/** Web servers forget files, so short recordings are kept here too. ponytail: use object storage once there are more than a few. */
+export async function putAudio(id: string, bytes: Uint8Array) {
+  await pool().query(AUDIO).catch((x) => { if (x.code !== "23505" && x.code !== "42P07") throw x; });
+  await pool().query("insert into sales_audio (key, data) values ($1, $2) on conflict (key) do nothing", [id, Buffer.from(bytes)]);
+}
+const noTable = (e: { code?: string }) => { if (e.code !== "42P01") throw e; return { rows: [] as { data: Buffer }[] }; };
+export const getAudio = async (id: string) => (await pool().query<{ data: Buffer }>("select data from sales_audio where key = $1", [id]).catch(noTable)).rows[0]?.data;
+export const dropAudio = async (id: string) => { await pool().query("delete from sales_audio where key = $1", [id]).catch(noTable); };
 export const close = () => pool().end();
