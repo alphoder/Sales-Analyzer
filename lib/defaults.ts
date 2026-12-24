@@ -1,4 +1,54 @@
-import type { Rule, Sample } from "./types.ts";
+import type { Person, Rule } from "./types.ts";
+
+export const DEFAULT_PEOPLE: Person[] = [
+  { id: "manager", name: "Demo Manager", role: "manager", floor: "", reportsTo: "" },
+  { id: "anita", name: "Anita Rao", role: "manager", floor: "Floor 1", reportsTo: "manager" },
+  { id: "sanjay", name: "Sanjay Mehta", role: "manager", floor: "Floor 3", reportsTo: "manager" },
+  { id: "farhan", name: "Farhan Ali", role: "manager", floor: "Floor 2", reportsTo: "manager" },
+  { id: "kiran", name: "Kiran Desai", role: "manager", floor: "Floor 1", reportsTo: "manager" },
+  { id: "joseph", name: "Joseph Thomas", role: "manager", floor: "Floor 3", reportsTo: "manager" },
+  { id: "rahul", name: "Rahul", role: "caller", floor: "Floor 1", reportsTo: "anita" },
+  { id: "priya", name: "Priya", role: "caller", floor: "Floor 1", reportsTo: "anita" },
+  { id: "arjun", name: "Arjun", role: "caller", floor: "Floor 1", reportsTo: "anita" },
+  { id: "meera", name: "Meera", role: "caller", floor: "Floor 1", reportsTo: "anita" },
+  { id: "vikram", name: "Vikram", role: "caller", floor: "Floor 1", reportsTo: "anita" },
+  { id: "sana", name: "Sana", role: "caller", floor: "Floor 1", reportsTo: "anita" },
+  { id: "rohan", name: "Rohan", role: "caller", floor: "Floor 1", reportsTo: "anita" },
+  { id: "ishita", name: "Ishita", role: "caller", floor: "Floor 1", reportsTo: "anita" },
+  { id: "karan", name: "Karan", role: "caller", floor: "Floor 3", reportsTo: "sanjay" },
+  { id: "divya", name: "Divya", role: "caller", floor: "Floor 3", reportsTo: "sanjay" },
+  { id: "nikhil", name: "Nikhil", role: "caller", floor: "Floor 3", reportsTo: "sanjay" },
+  { id: "ritu", name: "Ritu", role: "caller", floor: "Floor 3", reportsTo: "sanjay" },
+  { id: "imran", name: "Imran", role: "caller", floor: "Floor 3", reportsTo: "sanjay" },
+  { id: "tara", name: "Tara", role: "caller", floor: "Floor 3", reportsTo: "sanjay" },
+  { id: "gaurav", name: "Gaurav", role: "caller", floor: "Floor 3", reportsTo: "sanjay" },
+  { id: "simran", name: "Simran", role: "caller", floor: "Floor 3", reportsTo: "sanjay" },
+  { id: "aditya", name: "Aditya", role: "caller", floor: "Floor 2", reportsTo: "farhan" },
+  { id: "bhavna", name: "Bhavna", role: "caller", floor: "Floor 2", reportsTo: "farhan" },
+  { id: "chetan", name: "Chetan", role: "caller", floor: "Floor 2", reportsTo: "farhan" },
+  { id: "deepa", name: "Deepa", role: "caller", floor: "Floor 2", reportsTo: "farhan" },
+  { id: "faisal", name: "Faisal", role: "caller", floor: "Floor 2", reportsTo: "farhan" },
+  { id: "gauri", name: "Gauri", role: "caller", floor: "Floor 2", reportsTo: "farhan" },
+  { id: "hemant", name: "Hemant", role: "caller", floor: "Floor 2", reportsTo: "farhan" },
+  { id: "jaya", name: "Jaya", role: "caller", floor: "Floor 2", reportsTo: "farhan" },
+  { id: "kabir", name: "Kabir", role: "caller", floor: "Floor 1", reportsTo: "kiran" },
+  { id: "leela", name: "Leela", role: "caller", floor: "Floor 1", reportsTo: "kiran" },
+  { id: "mohit", name: "Mohit", role: "caller", floor: "Floor 1", reportsTo: "kiran" },
+  { id: "nisha", name: "Nisha", role: "caller", floor: "Floor 1", reportsTo: "kiran" },
+  { id: "pankaj", name: "Pankaj", role: "caller", floor: "Floor 1", reportsTo: "kiran" },
+  { id: "radha", name: "Radha", role: "caller", floor: "Floor 1", reportsTo: "kiran" },
+  { id: "sahil", name: "Sahil", role: "caller", floor: "Floor 1", reportsTo: "kiran" },
+  { id: "trisha", name: "Trisha", role: "caller", floor: "Floor 1", reportsTo: "kiran" },
+  { id: "umesh", name: "Umesh", role: "caller", floor: "Floor 3", reportsTo: "joseph" },
+  { id: "varun", name: "Varun", role: "caller", floor: "Floor 3", reportsTo: "joseph" },
+  { id: "wasim", name: "Wasim", role: "caller", floor: "Floor 3", reportsTo: "joseph" },
+  { id: "zara", name: "Zara", role: "caller", floor: "Floor 3", reportsTo: "joseph" },
+  { id: "ankit", name: "Ankit", role: "caller", floor: "Floor 3", reportsTo: "joseph" },
+  { id: "bina", name: "Bina", role: "caller", floor: "Floor 3", reportsTo: "joseph" },
+  { id: "dev", name: "Dev", role: "caller", floor: "Floor 3", reportsTo: "joseph" },
+  { id: "esha", name: "Esha", role: "caller", floor: "Floor 3", reportsTo: "joseph" },
+  { id: "admin", name: "Demo Admin", role: "admin", floor: "", reportsTo: "" },
+];
 
 export const DEFAULT_RUBRIC: Rule[] = [
   { id: "opening", name: "Opening", max: 10, critical: false, description: "Greets politely, gives own name, company and reason for the call." },
@@ -18,15 +68,3 @@ export const DEFAULT_FACTS = `Family Health Plus (demo product)
 - Hospitals: 40+ cashless network hospitals in Lucknow, including Gomti Nagar.
 - Claims are assessed under the policy terms. No claim is ever guaranteed.
 - There is no today-only offer.`;
-
-// Invented rows so the dashboard has something to show. Always labelled "Sample" on screen.
-export const SAMPLES: Sample[] = [
-  { customer: "Amit Verma", caller: "Priya", lead: "hot", score: 88, stage: "Quote sent", weak: ["objections"] },
-  { customer: "Neha Gupta", caller: "Priya", lead: "warm", score: 82, stage: "Interested", weak: ["next_step"] },
-  { customer: "Rakesh Yadav", caller: "Priya", lead: "hot", score: 91, stage: "Won", weak: [] },
-  { customer: "Farah Khan", caller: "Arjun", lead: "warm", score: 71, stage: "Contacted", weak: ["needs", "next_step"] },
-  { customer: "Suresh Nair", caller: "Arjun", lead: "cold", score: 64, stage: "Contacted", weak: ["needs", "objections"] },
-  { customer: "Kavita Joshi", caller: "Arjun", lead: "hot", score: 77, stage: "Won", weak: ["objections"] },
-  { customer: "Imran Ali", caller: "Rahul", lead: "cold", score: 52, stage: "Lost", weak: ["promises", "respect"] },
-  { customer: "Pooja Singh", caller: "Rahul", lead: "not_interested", score: 47, stage: "Lost", weak: ["promises", "accuracy"] },
-];

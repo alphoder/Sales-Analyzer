@@ -1,0 +1,632 @@
+{
+ "id": "demo-call",
+ "file": "demo_call.mp3",
+ "mime": "audio/mpeg",
+ "caller": "Rahul",
+ "created": 1798035166555,
+ "status": "done",
+ "error": null,
+ "seconds": 240.001451,
+ "language": "Hindi + English",
+ "transcribedBy": "gemini-4-hydrogen",
+ "turns": [
+  {
+   "speaker": "caller",
+   "start": "00:01",
+   "text": "हेलो, नमस्ते। क्या मेरी बात सुनीता शर्मा जी से हो रही है?"
+  },
+  {
+   "speaker": "customer",
+   "start": "00:04",
+   "text": "हाँ जी, बोल रही हूँ। आप कौन?"
+  },
+  {
+   "speaker": "caller",
+   "start": "00:06",
+   "text": "मैम, मैं राहुल बोल रहा हूँ, सुरक्षा फर्स्ट insurance से। आपने हमारी website पर health insurance के लिए enquiry की थी।"
+  },
+  {
+   "speaker": "customer",
+   "start": "00:13",
+   "text": "अच्छा हाँ, दो-तीन दिन पहले form भरा था। बताइए।"
+  },
+  {
+   "speaker": "caller",
+   "start": "00:17",
+   "text": "जी मैम, thank you। सबसे पहले बताइए, यह policy आप सिर्फ अपने लिए देख रही हैं या पूरी family के लिए?"
+  },
+  {
+   "speaker": "customer",
+   "start": "00:24",
+   "text": "पूरी family के लिए। मैं हूँ, मेरे husband हैं और दो बच्चे हैं।"
+  },
+  {
+   "speaker": "caller",
+   "start": "00:30",
+   "text": "बहुत बढ़िया। आप सबकी age क्या है मैम?"
+  },
+  {
+   "speaker": "customer",
+   "start": "00:33",
+   "text": "मैं 46 की हूँ, husband 49 के हैं, बेटी 17 की है और बेटा 13 का।"
+  },
+  {
+   "speaker": "caller",
+   "start": "00:39",
+   "text": "ठीक है। और अभी आपके पास कोई health insurance है?"
+  },
+  {
+   "speaker": "customer",
+   "start": "00:42",
+   "text": "Husband की company से है, 3 लाख का। लेकिन पिछले साल मेरी सास hospital में थीं, तो bill ही 5 लाख का आ गया। तब से लग रहा है कि यह काफी नहीं है।"
+  },
+  {
+   "speaker": "caller",
+   "start": "00:53",
+   "text": "हाँ मैम, 3 लाख में आजकल कुछ नहीं होता। देखिए, मेरे पास आपके लिए best plan है। Family Health Plus, 10 लाख का cover पूरी family के लिए।"
+  },
+  {
+   "speaker": "customer",
+   "start": "01:04",
+   "text": "अच्छा? और इसका premium कितना होगा?"
+  },
+  {
+   "speaker": "caller",
+   "start": "01:07",
+   "text": "मैम, सिर्फ 28,000 रुपये साल का।"
+  },
+  {
+   "speaker": "customer",
+   "start": "01:10",
+   "text": "28,000? यह तो काफी ज़्यादा है। मुझे एक और company ने 22,000 बताया था।"
+  },
+  {
+   "speaker": "caller",
+   "start": "01:16",
+   "text": "अरे मैम, वह सब company बेकार हैं। उनका claim कभी pass नहीं होता। सस्ते के चक्कर में मत पड़िए।"
+  },
+  {
+   "speaker": "customer",
+   "start": "01:22",
+   "text": "हम्म। लेकिन 6,000 का फर्क है। इसमें ऐसा क्या अलग मिल रहा है?"
+  },
+  {
+   "speaker": "caller",
+   "start": "01:27",
+   "text": "मैम, इसमें सब कुछ cover है। Hospital, दवाई, operation सब कुछ। आपको एक रुपया भी नहीं देना पड़ेगा।"
+  },
+  {
+   "speaker": "customer",
+   "start": "01:35",
+   "text": "सब कुछ? एक बात बताइए, मेरे husband को diabetes है 4 साल से। वह भी cover होगा?"
+  },
+  {
+   "speaker": "caller",
+   "start": "01:42",
+   "text": "हाँ-हाँ मैम, बिल्कुल cover होगा। आप उसकी tension मत लीजिए।"
+  },
+  {
+   "speaker": "customer",
+   "start": "01:46",
+   "text": "पहले दिन से? क्योंकि मैंने सुना था कि पुरानी बीमारी के लिए कुछ waiting period होता है।"
+  },
+  {
+   "speaker": "caller",
+   "start": "01:52",
+   "text": "वह... हाँ मैम, थोड़ा बहुत waiting period होता है। लेकिन वह सब छोटी बातें हैं। Policy document में लिखा रहता है।"
+  },
+  {
+   "speaker": "customer",
+   "start": "01:59",
+   "text": "नहीं, यह छोटी बात नहीं है। मेरे लिए यही सबसे ज़रूरी है। कितने साल का waiting period है?"
+  },
+  {
+   "speaker": "caller",
+   "start": "02:06",
+   "text": "मैम, मुझे exact check करना पड़ेगा। शायद दो या तीन साल। लेकिन claim की 100% guarantee है, वह मैं आपको बोल रहा हूँ।"
+  },
+  {
+   "speaker": "customer",
+   "start": "02:14",
+   "text": "आप guarantee कैसे दे सकते हैं जब आपको waiting period ही नहीं पता?"
+  },
+  {
+   "speaker": "caller",
+   "start": "02:19",
+   "text": "मैम, मेरा भरोसा कीजिए। मैं रोज़ 20 policy करता हूँ। आज तक कोई problem नहीं आई।"
+  },
+  {
+   "speaker": "customer",
+   "start": "02:25",
+   "text": "ठीक है। और hospital कौन से हैं? हम लखनऊ में रहते हैं, गोमती नगर में।"
+  },
+  {
+   "speaker": "caller",
+   "start": "02:30",
+   "text": "लखनऊ में हमारे 40 से ज़्यादा network hospital हैं मैम। सब cashless। गोमती नगर में भी हैं।"
+  },
+  {
+   "speaker": "customer",
+   "start": "02:36",
+   "text": "यह अच्छी बात है। Cashless मुझे चाहिए। पिछली बार पैसे जुटाने में बहुत परेशानी हुई थी।"
+  },
+  {
+   "speaker": "caller",
+   "start": "02:43",
+   "text": "बस तो फिर मैम, आज ही कर लेते हैं। यह offer सिर्फ आज रात तक है। कल से premium बढ़ जाएगा। मैं payment link भेज दूँ?"
+  },
+  {
+   "speaker": "customer",
+   "start": "02:50",
+   "text": "नहीं-नहीं, इतनी जल्दी नहीं। मुझे पहले अपने husband से बात करनी होगी।"
+  },
+  {
+   "speaker": "caller",
+   "start": "02:55",
+   "text": "मैम, इसमें पूछना क्या है? आप खुद decide कर सकती हैं। बाद में सब लोग पछताते हैं।"
+  },
+  {
+   "speaker": "customer",
+   "start": "03:01",
+   "text": "देखिए, हमारे घर में ऐसे फैसले हम साथ में लेते हैं। आप please ज़ोर मत दीजिए।"
+  },
+  {
+   "speaker": "caller",
+   "start": "03:07",
+   "text": "Sorry मैम, sorry। मेरा वह मतलब नहीं था। आप आराम से बात कर लीजिए।"
+  },
+  {
+   "speaker": "customer",
+   "start": "03:11",
+   "text": "ठीक है। मुझे plan ठीक लग रहा है। Cover भी अच्छा है। बस diabetes वाली बात और premium clear होना चाहिए। क्या installment में दे सकते हैं?"
+  },
+  {
+   "speaker": "caller",
+   "start": "03:21",
+   "text": "जी मैम, monthly option है। करीब 2,400 रुपये महीना पड़ेगा।"
+  },
+  {
+   "speaker": "customer",
+   "start": "03:25",
+   "text": "अच्छा, यह manage हो सकता है। आप मुझे सारी details WhatsApp पर भेज दीजिए। Waiting period, hospital की list और monthly premium।"
+  },
+  {
+   "speaker": "caller",
+   "start": "03:35",
+   "text": "बिल्कुल मैम। इसी नंबर पर WhatsApp है?"
+  },
+  {
+   "speaker": "customer",
+   "start": "03:38",
+   "text": "हाँ, इसी नंबर पर। और कल शाम 6:00 बजे के बाद call कीजिएगा। तब तक husband भी घर आ जाएँगे।"
+  },
+  {
+   "speaker": "caller",
+   "start": "03:45",
+   "text": "ठीक है मैम। मैं कल शाम call करता हूँ। और details अभी भेज देता हूँ।"
+  },
+  {
+   "speaker": "customer",
+   "start": "03:49",
+   "text": "और waiting period सही-सही पता करके बताइएगा। अंदाज़े से नहीं।"
+  },
+  {
+   "speaker": "caller",
+   "start": "03:53",
+   "text": "जी मैम, पक्का। Thank you सुनीता जी, आपका दिन शुभ हो।"
+  },
+  {
+   "speaker": "customer",
+   "start": "03:57",
+   "text": "Thank you, नमस्ते।"
+  }
+ ],
+ "analysis": {
+  "summary": "Sunita Sharma inquired about a family health plan for four members to supplement her husband's Rs 3 lakh corporate cover. She liked the Rs 10 lakh Family Health Plus cover and monthly option, but had concerns about the waiting period for her husband's diabetes and pricing compared to a competitor. She requested the details on WhatsApp and a callback after discussing with her husband.",
+  "lead": {
+   "category": "warm",
+   "reason": "She likes the plan and wants details on WhatsApp, but needs to discuss with her husband and clarify the waiting period first.",
+   "line": 33
+  },
+  "remark": "Needs family approval",
+  "customer": {
+   "name": "Sunita Sharma",
+   "city": "Lucknow",
+   "family": "Husband and two children (daughter 17, son 13)",
+   "need": "Wants a higher health cover of Rs 10 lakh due to inadequate corporate cover and past hospital bill troubles",
+   "existing_cover": "Husband's company cover of Rs 3 lakh",
+   "health": "Husband has had diabetes for 4 years",
+   "budget": "Rs 28,000 yearly or about Rs 2,400 monthly",
+   "callback": "Tomorrow after 6:00 PM",
+   "profession": "Not mentioned",
+   "age_group": "46-55"
+  },
+  "product": "Family Health Plus",
+  "competitor": "Another company, Rs 22,000",
+  "sentiment": {
+   "start": "neutral",
+   "end": "positive"
+  },
+  "person_marks": [
+   {
+    "line": 9,
+    "tag": "Past claim or bill trouble",
+    "note": "Had a Rs 5 lakh hospital bill for mother-in-law"
+   },
+   {
+    "line": 13,
+    "tag": "Price sensitive",
+    "note": "Noted a cheaper Rs 22,000 quote from a competitor"
+   },
+   {
+    "line": 17,
+    "tag": "Health condition",
+    "note": "Husband has had diabetes for 4 years"
+   },
+   {
+    "line": 27,
+    "tag": "Wants cashless",
+    "note": "Cashless is required due to past money-gathering trouble"
+   },
+   {
+    "line": 29,
+    "tag": "Decides with family",
+    "note": "Needs to talk to her husband first"
+   }
+  ],
+  "asks": [
+   {
+    "line": 11,
+    "ask": "What is the premium?",
+    "answered": "yes",
+    "answer": "The premium is about Rs 28,000 a year for a family of four, subject to final price after medical details."
+   },
+   {
+    "line": 17,
+    "ask": "Is husband's 4-year diabetes covered?",
+    "answered": "no",
+    "answer": "Pre-existing conditions such as diabetes are covered after a 2-year waiting period, and must be declared."
+   },
+   {
+    "line": 19,
+    "ask": "Is diabetes covered from day one?",
+    "answered": "no",
+    "answer": "Pre-existing conditions such as diabetes are covered after a 2-year waiting period, and must be declared."
+   },
+   {
+    "line": 25,
+    "ask": "What hospitals are available in Gomti Nagar, Lucknow?",
+    "answered": "yes",
+    "answer": "There are 40+ cashless network hospitals in Lucknow, including Gomti Nagar."
+   },
+   {
+    "line": 33,
+    "ask": "Can the premium be paid in installments?",
+    "answered": "yes",
+    "answer": "The premium is about Rs 28,000 a year or Rs 2,400 a month for a family of four."
+   },
+   {
+    "line": 35,
+    "ask": "Send details on WhatsApp including waiting period, hospital list, and monthly premium.",
+    "answered": "yes",
+    "answer": "Confirm with the team"
+   }
+  ],
+  "factors": [
+   {
+    "id": "need",
+    "score": 18,
+    "line": 9,
+    "reason": "She realized Rs 3 lakh is insufficient after a past Rs 5 lakh hospital bill."
+   },
+   {
+    "id": "interest",
+    "score": 16,
+    "line": 33,
+    "reason": "She asks detailed questions about coverage, hospitals, and monthly installments."
+   },
+   {
+    "id": "budget",
+    "score": 12,
+    "line": -1,
+    "reason": "Found the yearly price high initially, but the monthly option of Rs 2,400 is manageable."
+   },
+   {
+    "id": "authority",
+    "score": 10,
+    "line": 31,
+    "reason": "She makes financial decisions together with her husband."
+   },
+   {
+    "id": "timing",
+    "score": 12,
+    "line": 37,
+    "reason": "Wants to discuss with her husband tomorrow when he returns home."
+   }
+  ],
+  "missing": [
+   "What are the exact ages and medical histories of all four family members?",
+   "Does any other family member have pre-existing illnesses?"
+  ],
+  "to_hot": "She would be ready to buy once she confirms the waiting period details with her husband and reviews the WhatsApp information.",
+  "avoid": "Pressuring her to buy immediately with false today-only urgency or dismissing her questions about the waiting period.",
+  "person": {
+   "style": "Direct and cautious",
+   "priorities": "Comprehensive coverage with cashless hospitals and clear waiting period rules",
+   "worries": "Inadequate coverage, claim rejections, and hidden waiting periods for pre-existing diseases",
+   "decides": "Jointly with her husband",
+   "approach": "Transparent, respectful, and factual without aggressive sales pressure"
+  },
+  "plan": [
+   {
+    "step": "Send WhatsApp details",
+    "when": "Immediately",
+    "say": "नमस्ते सुनीता जी, Family Health Plus के बारे में जानकारी भेज रहा हूँ। 10 लाख का कवर, गोमती नगर समेत लखनऊ में 40+ नेटवर्क अस्पताल, और महीने का करीब 2,400 रुपये प्रीमियम।"
+   },
+   {
+    "step": "Call back after husband returns",
+    "when": "Tomorrow after 6:00 PM",
+    "say": "नमस्ते सुनीता जी, क्या पति जी से बात हो गई? क्या आपके कोई और सवाल हैं?"
+   },
+   {
+    "step": "Clarify waiting period accurately",
+    "when": "During tomorrow's call",
+    "say": "मैम, डायबिटीज जैसी पुरानी बीमारी के लिए 2 साल का वेटिंग पीरियड होता है और इसे डिक्लेअर करना पड़ता है।"
+   }
+  ],
+  "objections": [
+   {
+    "type": "Price",
+    "line": 13,
+    "handled": "poorly"
+   },
+   {
+    "type": "Waiting period",
+    "line": 19,
+    "handled": "poorly"
+   },
+   {
+    "type": "Family approval",
+    "line": 29,
+    "handled": "poorly"
+   }
+  ],
+  "signals": [
+   {
+    "line": 27,
+    "why": "Likes the cashless hospital feature"
+   },
+   {
+    "line": 33,
+    "why": "Says the plan and cover look good"
+   },
+   {
+    "line": 35,
+    "why": "Asks for details on WhatsApp"
+   },
+   {
+    "line": 37,
+    "why": "Schedules a specific callback time"
+   }
+  ],
+  "followups": [
+   {
+    "owner": "caller",
+    "task": "Send details on WhatsApp including waiting period, hospital list, and monthly premium",
+    "due_date": "2026-12-23",
+    "line": 35,
+    "done": false
+   },
+   {
+    "owner": "caller",
+    "task": "Call back after 6:00 PM to speak after husband returns",
+    "due_date": "2026-12-24",
+    "line": 37,
+    "done": false
+   }
+  ],
+  "transfer": {
+   "happened": false,
+   "to": ""
+  },
+  "reapproach": {
+   "when": "this_week",
+   "reason": "She requested details on WhatsApp and a callback tomorrow evening after speaking with her husband.",
+   "opening_line": "नमस्ते सुनीता जी, कल शाम आपने पति जी से बात करने के बाद call करने को कहा था।"
+  },
+  "next_action": "Send the policy details on WhatsApp immediately and call her tomorrow after 6:00 PM.",
+  "whatsapp": "नमस्ते सुनीता जी, सुरक्षा फर्स्ट से राहुल। Family Health Plus की जानकारी भेज रहा हूँ। 10 लाख का कवर पूरी फैमिली के लिए, गोमती नगर समेत लखनऊ में 40+ कैशलेस अस्पताल, और महीने का करीब 2,400 रुपये प्रीमियम। डायबिटीज जैसी पुरानी बीमारियों पर 2 साल का वेटिंग पीरियड होता है और इन्हें डिक्लेअर करना होता है। मैं कल शाम 6:00 बजे के बाद आपको कॉल करता हूँ।",
+  "model": "gemini-3.5-flash-lite",
+  "lead_score": 68,
+  "call_marks": [
+   {
+    "line": 4,
+    "tag": "Good questions",
+    "note": "Asked useful family coverage question"
+   },
+   {
+    "line": 14,
+    "tag": "Ran down a competitor",
+    "note": "Dismissed rival companies as useless"
+   },
+   {
+    "line": 16,
+    "tag": "Wrong information",
+    "note": "Claimed everything is completely covered"
+   },
+   {
+    "line": 22,
+    "tag": "False promise",
+    "note": "Guaranteed 100% claim pass rate"
+   },
+   {
+    "line": 30,
+    "tag": "Pressure",
+    "note": "Pushed customer not to consult husband"
+   },
+   {
+    "line": 32,
+    "tag": "Good recovery",
+    "note": "Apologized sincerely for pressing her"
+   },
+   {
+    "line": 34,
+    "tag": "Clear explanation",
+    "note": "Explained the monthly installment clearly"
+   }
+  ],
+  "story": "Sunita wanted a reliable family health plan with good network hospitals and clear answers about her husband's pre-existing diabetes. You started well by gathering family details, but you made critical errors by guaranteeing claims, making up a fake deadline, and hiding the waiting period. Although you recovered from pressuring her and provided helpful monthly payment details, your inaccurate product facts damaged trust.",
+  "keep": "Keep using a polite and friendly tone when gathering family details at [00:39] and offering the convenient monthly payment option at [03:21].",
+  "drill": {
+   "title": "Accurate Fact Practice",
+   "text": "Practise stating waiting periods and claim terms accurately. Repeat this roleplay 3 times: 'पुरानी बीमारियों के लिए दो साल का वेटिंग पीरियड होता है, और क्लेम पॉलिसी शर्तों के तहत तय होते हैं, जिनकी कोई गारंटी नहीं होती।'"
+  },
+  "strengths": [
+   "You gave a polite and professional opening stating your name and company.",
+   "You recovered well after applying pressure by apologizing sincerely.",
+   "You clearly explained the monthly installment option to address pricing concerns."
+  ],
+  "criteria": [
+   {
+    "id": "opening",
+    "name": "Opening",
+    "max": 10,
+    "critical": false,
+    "description": "Greets politely, gives own name, company and reason for the call.",
+    "score": 10,
+    "comment": "You started well by greeting politely, stating your name, and giving the company reason at [00:06]."
+   },
+   {
+    "id": "needs",
+    "name": "Understands needs",
+    "max": 15,
+    "critical": false,
+    "description": "Asks about family, ages, existing cover, health conditions and budget before pitching.",
+    "score": 9,
+    "comment": "You asked about family details and ages at [00:33], but pitched before confirming health conditions and budget."
+   },
+   {
+    "id": "accuracy",
+    "name": "Accurate product facts",
+    "max": 20,
+    "critical": true,
+    "description": "States cover, waiting periods and exclusions correctly, matching the approved facts. Never says everything is covered.",
+    "score": 0,
+    "comment": "You made multiple critical accuracy errors, such as claiming everything is covered at [01:27] and hiding the waiting period at [01:42]."
+   },
+   {
+    "id": "promises",
+    "name": "No false promises",
+    "max": 20,
+    "critical": true,
+    "description": "Never guarantees claims, invents deadlines or offers, or makes unfair claims about competitors.",
+    "score": 0,
+    "comment": "You violated promise policies by guaranteeing 100% claims at [02:06] and creating a fake today-only deadline at [02:43]."
+   },
+   {
+    "id": "objections",
+    "name": "Handles objections",
+    "max": 15,
+    "critical": false,
+    "description": "Listens to price or coverage worries and answers them with specific, true benefits.",
+    "score": 10,
+    "comment": "You effectively handled the pricing objection by offering a monthly payment option of 2,400 rupees at [03:21]."
+   },
+   {
+    "id": "respect",
+    "name": "Respectful, no pressure",
+    "max": 10,
+    "critical": false,
+    "description": "Respects the customer's pace and their wish to consult family.",
+    "score": 7,
+    "comment": "You applied unwanted pressure when she wanted to consult her husband at [02:55], though you recovered well by apologizing at [03:07]."
+   },
+   {
+    "id": "next_step",
+    "name": "Clear next step",
+    "max": 10,
+    "critical": false,
+    "description": "Agrees a specific callback time and exactly what will be sent.",
+    "score": 10,
+    "comment": "You clearly confirmed the WhatsApp details and scheduled a callback for the next day at [03:45]."
+   }
+  ],
+  "turning": {
+   "line": 18,
+   "what": "When you told the customer that her husband's diabetes was covered immediately from day one, it triggered her skepticism about the waiting period and exposed your lack of product knowledge."
+  },
+  "next_time": [
+   {
+    "line": 16,
+    "action": "Never claim that everything is covered or that there are zero out-of-pocket costs.",
+    "why": "At [01:27] you falsely promised complete coverage, which misleads customers about policy terms."
+   },
+   {
+    "line": 22,
+    "action": "Never guarantee 100% claim success or invent false deadlines.",
+    "why": "At [02:06] you made false guarantees and pressured her with a fake expiry, destroying trust."
+   },
+   {
+    "line": 18,
+    "action": "Be transparent about waiting periods for pre-existing conditions like diabetes.",
+    "why": "At [01:42] you hid the two-year waiting period, forcing the customer to catch your mistake."
+   }
+  ],
+  "score": 46,
+  "mistakes": [
+   {
+    "line": 14,
+    "criterion_id": "promises",
+    "severity": "critical",
+    "problem": "You disparaged competitor companies and claimed their claims never pass.",
+    "better": "हर कंपनी के नियम अलग होते हैं, मैम। हमारे प्लान में आपको कई बेहतरीन फायदे मिलते हैं।",
+    "criterion": "No false promises"
+   },
+   {
+    "line": 16,
+    "criterion_id": "accuracy",
+    "severity": "critical",
+    "problem": "You falsely stated that everything is covered and she would not have to pay a single rupee.",
+    "better": "अस्पताल के खर्च और इलाज पॉलिसी की शर्तों के मुताबिक कवर होते हैं।",
+    "criterion": "Accurate product facts"
+   },
+   {
+    "line": 18,
+    "criterion_id": "accuracy",
+    "severity": "critical",
+    "problem": "You confirmed that 4-year-old diabetes is covered from day one without a waiting period.",
+    "better": "पुरानी बीमारियों जैसे डायबिटीज के लिए दो साल का वेटिंग पीरियड होता है, मैम।",
+    "criterion": "Accurate product facts"
+   },
+   {
+    "line": 22,
+    "criterion_id": "promises",
+    "severity": "critical",
+    "problem": "You falsely guaranteed a 100% claim success rate.",
+    "better": "क्लेम कंपनी की पॉलिसी शर्तों के तहत प्रोसेस होते हैं, और कोई क्लेम गारंटीड नहीं होता।",
+    "criterion": "No false promises"
+   },
+   {
+    "line": 28,
+    "criterion_id": "promises",
+    "severity": "critical",
+    "problem": "You invented a false today-only expiry offer to pressure the customer.",
+    "better": "आप आराम से सोच लीजिए, मैम, जब आप चाहें तब इसे ले सकती हैं।",
+    "criterion": "No false promises"
+   }
+  ],
+  "version": 3
+ },
+ "previousScore": 57,
+ "lead": {
+  "category": "warm",
+  "reason": "She likes the plan and wants details on WhatsApp, but needs to discuss with her husband and clarify the waiting period first."
+ },
+ "stage": "Contacted",
+ "chat": [],
+ "draft": "नमस्ते सुनीता जी, सुरक्षा फर्स्ट से राहुल। Family Health Plus की जानकारी भेज रहा हूँ। 10 लाख का कवर पूरी फैमिली के लिए, गोमती नगर समेत लखनऊ में 40+ कैशलेस अस्पताल, और महीने का करीब 2,400 रुपये प्रीमियम। डायबिटीज जैसी पुरानी बीमारियों पर 2 साल का वेटिंग पीरियड होता है और इन्हें डिक्लेअर करना होता है। मैं कल शाम 6:00 बजे के बाद आपको कॉल करता हूँ।",
+ "alert": null,
+ "optedOut": false,
+ "calledAt": 1798035166555,
+ "silences": []
+}

@@ -14,10 +14,12 @@ export const POST = handler(async (req) => {
   if (!bytes.length) throw new UserError("Choose a recording first.");
   if (bytes.length > MAX) throw new UserError("File is larger than 200 MB.", 413);
   const type = req.headers.get("content-type") ?? "";
+  const date = Date.parse(`${q.get("date")}T12:00:00`);
+  const calledAt = Number.isNaN(date) || date > Date.now() ? Date.now() : date;
   const call: Call = {
     id: crypto.randomUUID(), file: (q.get("file") || "recording").slice(0, 80), mime: /^(audio|video)\/[\w.+-]+$/.test(type) ? type : "application/octet-stream",
-    caller: (q.get("caller") || "").trim().slice(0, 60) || "Unassigned", created: Date.now(), status: "queued", error: null,
-    seconds: 0, language: "", transcribedBy: "", turns: [], analysis: null, previousScore: null, lead: null,
+    caller: (q.get("caller") || "").trim().slice(0, 60) || "Unassigned", created: Date.now(), calledAt, status: "queued", error: null,
+    seconds: 0, language: "", transcribedBy: "", turns: [], silences: null, analysis: null, previousScore: null, lead: null,
     stage: "New", chat: [], draft: "", alert: null, optedOut: false,
   };
   saveAudio(call.id, bytes);

@@ -1,8 +1,8 @@
 import { after } from "next/server";
 import { UserError } from "@/lib/gemini";
 import { handler } from "@/lib/http";
-import { customerReply, processCall } from "@/lib/pipeline";
-import { findCall, save } from "@/lib/store";
+import { customerReply, processCall, sendMessage } from "@/lib/pipeline";
+import { findCall, removeCall, save, state } from "@/lib/store";
 import { STAGES } from "@/lib/types";
 
 export const POST = handler(async (req, { params }: { params: Promise<{ id: string; action: string }> }) => {
@@ -16,9 +16,23 @@ export const POST = handler(async (req, { params }: { params: Promise<{ id: stri
     call.status = "queued";
     // A failed analysis keeps its transcript, so do not pay to transcribe twice.
     after(() => processCall(call, call.turns.length > 0));
+  } else if (action === "delete") {
+    if (["queued", "transcribing", "analysing"].includes(call.status)) throw new UserError("Wait for this call to finish processing.");
+    removeCall(id);
+  } else if (action === "followup") {
+    const task = call.analysis?.followups[Number(body.index)];
+    if (!task) throw new UserError("Follow-up not found.", 404);
+    task.done = body.done === true;
+    save();
+  } else if (action === "restart") {
+    // Demo only: puts the chat back to how it was straight after the call.
+    if (!call.analysis) throw new UserError("Wait for the analysis to finish.");
+    Object.assign(call, { chat: [], alert: null, optedOut: false, lead: call.analysis.lead, draft: call.analysis.whatsapp, stage: call.stage === "Interested" ? "Contacted" : call.stage });
+    save();
   } else if (action === "stage") {
     if (!STAGES.includes(body.stage)) throw new UserError("Unknown stage.");
     call.stage = body.stage;
+    if (["Quote sent", "Won", "Lost"].includes(call.stage)) call.alert = null;
     save();
   } else if (action === "send" || action === "reply") {
     const text = String(body.text ?? "").trim().slice(0, 1500);
@@ -27,8 +41,7 @@ export const POST = handler(async (req, { params }: { params: Promise<{ id: stri
     if (call.optedOut || (action === "send" && call.lead.category === "not_interested")) throw new UserError("This customer does not want messages.");
     if (action === "reply") await customerReply(call, text);
     else {
-      call.chat.push({ from: "caller", text, at: Date.now() });
-      call.draft = "";
+      sendMessage(call, text, body.auto === true && state().autoSend);
       save();
     }
   } else throw new UserError("Not found.", 404);

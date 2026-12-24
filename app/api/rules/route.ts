@@ -13,6 +13,7 @@ export const POST = handler(async (req) => {
     if (!facts) throw new UserError("Approved facts cannot be empty.");
     state().facts = facts;
   }
+  if (body.autoSend !== undefined) state().autoSend = body.autoSend === true;
   save();
   return Response.json({ ok: true });
 });

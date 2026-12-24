@@ -6,7 +6,7 @@
     "dev": "next dev -H 127.0.0.1 -p 3210",
     "build": "next build",
     "start": "next start -H 127.0.0.1 -p 3210",
-    "test": "node --test lib/clean.test.ts"
+    "test": "node --test lib/*.test.ts"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

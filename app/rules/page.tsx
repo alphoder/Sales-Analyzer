@@ -9,12 +9,12 @@ export default function Rules() {
   const set = (i: number, patch: object) => setRows(rows.map((r, n) => (n === i ? { ...r, ...patch } : r)));
   async function save(e: React.FormEvent) {
     e.preventDefault(); setSaving(true);
-    try { await post("/api/rules", { rubric: rows }); toast("Rules saved. Open a call and re-score it to see the change."); } catch (err) { toast((err as Error).message); }
+    try { await post("/api/rules", { rubric: rows }); toast("Rules saved. Open a call and press Check again to see the change."); } catch (err) { toast((err as Error).message); }
     setSaving(false);
   }
   return (
     <form onSubmit={save}>
-      <Head title="Scoring rules" sub="Every call is scored against these. Totals are converted to a score out of 100.">
+      <Head title="Call rules" sub="The AI marks every call with these rules, out of 100.">
         <button type="button" className="btn" onClick={() => setRows([...rows, { id: crypto.randomUUID(), name: "", max: 10, critical: false, description: "" }])}><Plus size={15} />Add rule</button>
         <button className="btn primary" disabled={saving}>{saving ? "Saving…" : "Save rules"}</button>
       </Head>

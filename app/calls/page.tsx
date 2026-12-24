@@ -1,14 +1,14 @@
 "use client";
-import { ArrowRight, AudioLines, ListChecks, Plus, Search } from "lucide-react";
+import { ArrowRight, AudioLines, ListChecks, Search } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { busy, Head, LeadTable, LeadTag, nameOf, useStore } from "@/components/shell";
 import { LEADS, type LeadKind } from "@/lib/types";
 
 const CARDS: [LeadKind, string, string][] = [
-  ["hot", "Hot leads", "Ready to buy. Call them back first."],
-  ["warm", "Warm leads", "Interested, with a question or worry still open."],
-  ["cold", "Cold leads", "Little interest now. Stay in touch lightly."],
+  ["hot", "Hot", "Ready to buy. Call them first."],
+  ["warm", "Warm", "Interested, but still has a question."],
+  ["cold", "Cold", "Not interested yet. Call later."],
 ];
 /** Monochrome call waveform: tall and busy for hot, sparse for cold. */
 function Art({ lead }: { lead: LeadKind }) {
@@ -26,26 +26,25 @@ function Art({ lead }: { lead: LeadKind }) {
 }
 
 export default function Calls() {
-  const { calls, rows } = useStore();
+  const { calls, rows, me } = useStore(), own = me.role === "caller";
   const [q, setQ] = useState("");
   const query = q.trim().toLowerCase();
   const inCall = new Set(calls.filter((c) => c.turns.some((t) => t.text.toLowerCase().includes(query))).map((c) => c.id));
   const found = rows.filter((r) => `${r.customer} ${r.caller} ${r.stage} ${LEADS[r.lead]}`.toLowerCase().includes(query) || (r.id && inCall.has(r.id)));
   return (
     <>
-      <Head title="Calls" sub="See which leads to chase and how each call could go better.">
-        <Link className="btn" href="/rules"><ListChecks size={15} />Scoring rules</Link>
-        <Link className="btn" href="/new"><Plus size={15} />Add call</Link>
+      <Head title={own ? "My calls" : "Calls"} sub="Listen to a call, or see how it went.">
+        {!own && <Link className="btn" href="/rules"><ListChecks size={15} />Call rules</Link>}
       </Head>
-      <div className="search"><Search size={16} /><input type="search" aria-label="Search calls" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search all ${rows.length} calls. Try "diabetes", "Priya", "warm"…`} /></div>
-      {query ? <div className="card"><LeadTable rows={found} /></div> : <>
-        <div className="banner"><span className="tile"><AudioLines size={20} /></span><div><b>Analyse a sales call</b><p>Upload a recording and get the transcript, lead category and coaching report.</p></div><Link className="btn primary" href="/new">Upload recording</Link></div>
+      <div className="search"><Search size={16} /><input type="search" aria-label="Search calls" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search all ${rows.length} calls. Try "diabetes", "won", "warm"…`} /></div>
+      {query ? <div className="card"><LeadTable rows={found.slice(0, 50)} />{found.length > 50 && <p className="small mute" style={{ marginTop: 12 }}>Showing 50 of {found.length}. Use Customers to filter and sort.</p>}</div> : <>
+        <div className="banner"><span className="tile"><AudioLines size={20} /></span><div><b>Check a new call</b><p>Add a recording. The AI listens and tells you how it went.</p></div><Link className="btn primary" href="/new">Add a call</Link></div>
         <div className="grid">{CARDS.map(([lead, title, text]) => (
           <Link key={lead} href={`/leads?lead=${lead}`} className="card pic"><Art lead={lead} /><div className="body">
             <div className="row between"><h2>{title}</h2><span className="count">{rows.filter((r) => r.lead === lead).length}</span></div>
-            <p>{text}</p><span className="browse">Browse <ArrowRight size={14} /></span></div></Link>))}
+            <p>{text}</p><span className="browse">See them <ArrowRight size={14} /></span></div></Link>))}
         </div>
-        <h2 style={{ fontSize: 20, letterSpacing: "-.02em", margin: "36px 0 14px" }}>Your recordings</h2>
+        <h2 style={{ fontSize: 20, letterSpacing: "-.02em", margin: "36px 0 14px" }}>{own ? "My recordings" : "Uploaded recordings"}</h2>
         {calls.length ? <div className="grid">{calls.map((c) => (
           <Link key={c.id} href={`/calls/${c.id}`} className="card pic" style={{ padding: 20 }}>
             <div className="row between" style={{ flexWrap: "nowrap" }}><h2 style={{ overflowWrap: "anywhere" }}>{nameOf(c)}</h2>{c.status === "done" && c.lead ? <LeadTag lead={c.lead.category} /> : <span className="tag">{busy(c) ? "Processing" : c.status === "error" ? "Failed" : "Not connected"}</span>}</div>
