@@ -6,6 +6,6 @@ import { save, state } from "@/lib/store";
 export const POST = handler(async (req) => {
   const body = await req.json().catch(() => ({}));
   try { state().people = validPeople(body.people); } catch (e) { throw new UserError((e as Error).message); }
-  save();
+  await save();
   return Response.json({ ok: true });
 });

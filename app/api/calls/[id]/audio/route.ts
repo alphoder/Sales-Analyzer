@@ -1,11 +1,13 @@
 import fs from "node:fs/promises";
+import { UserError } from "@/lib/gemini";
+import { handler } from "@/lib/http";
 import { audioPath, findCall } from "@/lib/store";
 
 /** Supports byte ranges: without them browsers cannot jump to a moment in the recording. */
-export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
+export const GET = handler(async (req, { params }: { params: Promise<{ id: string }> }) => {
   const call = findCall((await params).id);
-  if (!call) return Response.json({ error: "Call not found." }, { status: 404 });
-  const file = await fs.readFile(audioPath(call.id));
+  if (!call) throw new UserError("Call not found.", 404);
+  const file = await fs.readFile(audioPath(call.id)).catch(() => { throw new UserError("This recording is kept on the computer it was added from.", 404); });
   const headers: Record<string, string> = { "Content-Type": call.mime, "X-Content-Type-Options": "nosniff", "Cache-Control": "private, no-store", "Accept-Ranges": "bytes" };
   const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("range") ?? "");
   if (!m || (!m[1] && !m[2])) return new Response(new Uint8Array(file), { headers });
@@ -14,4 +16,4 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
   if (start > end) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${size}` } });
   return new Response(new Uint8Array(file.subarray(start, end + 1)), { status: 206, headers: { ...headers, "Content-Range": `bytes ${start}-${end}/${size}` } });
-}
+});

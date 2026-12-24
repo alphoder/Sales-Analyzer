@@ -14,26 +14,27 @@ export const POST = handler(async (req, { params }: { params: Promise<{ id: stri
   if (action === "rescore" || action === "retry") {
     if (!["done", "error", "not_connected"].includes(call.status)) throw new UserError("This call is still being processed.");
     call.status = "queued";
+    await save();
     // A failed analysis keeps its transcript, so do not pay to transcribe twice.
     after(() => processCall(call, call.turns.length > 0));
   } else if (action === "delete") {
     if (["queued", "transcribing", "analysing"].includes(call.status)) throw new UserError("Wait for this call to finish processing.");
-    removeCall(id);
+    await removeCall(id);
   } else if (action === "followup") {
     const task = call.analysis?.followups[Number(body.index)];
     if (!task) throw new UserError("Follow-up not found.", 404);
     task.done = body.done === true;
-    save();
+    await save();
   } else if (action === "restart") {
     // Demo only: puts the chat back to how it was straight after the call.
     if (!call.analysis) throw new UserError("Wait for the analysis to finish.");
     Object.assign(call, { chat: [], alert: null, optedOut: false, lead: call.analysis.lead, draft: call.analysis.whatsapp, stage: call.stage === "Interested" ? "Contacted" : call.stage });
-    save();
+    await save();
   } else if (action === "stage") {
     if (!STAGES.includes(body.stage)) throw new UserError("Unknown stage.");
     call.stage = body.stage;
     if (["Quote sent", "Won", "Lost"].includes(call.stage)) call.alert = null;
-    save();
+    await save();
   } else if (action === "send" || action === "reply") {
     const text = String(body.text ?? "").trim().slice(0, 1500);
     if (!call.analysis || !call.lead) throw new UserError("Wait for the analysis to finish.");
@@ -42,7 +43,7 @@ export const POST = handler(async (req, { params }: { params: Promise<{ id: stri
     if (action === "reply") await customerReply(call, text);
     else {
       sendMessage(call, text, body.auto === true && state().autoSend);
-      save();
+      await save();
     }
   } else throw new UserError("Not found.", 404);
   return Response.json({ ok: true });

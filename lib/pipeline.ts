@@ -144,15 +144,15 @@ export function sendMessage(call: Call, text: string, auto: boolean) {
 }
 
 export async function processCall(call: Call, rescore: boolean) {
-  const set = (patch: Partial<Call>) => { Object.assign(call, patch); save(); };
+  const set = (patch: Partial<Call>) => { Object.assign(call, patch); return save(); };
   try {
     if (!rescore) {
-      set({ status: "transcribing", error: null });
+      await set({ status: "transcribing", error: null });
       const { seconds, language, turns, model } = await transcribe(audioPath(call.id));
-      set({ seconds, language, turns, transcribedBy: model });
+      await set({ seconds, language, turns, transcribedBy: model });
     }
     if (call.turns.length < 3 || !call.turns.some((t) => t.speaker === "customer")) return set({ status: "not_connected" });
-    set({ status: "analysing", error: null });
+    await set({ status: "analysing", error: null });
     const { facts } = state(), rubric = structuredClone(state().rubric);
     const [c, i, silences] = await Promise.all([coach(call.turns, rubric, facts), understand(call.turns, facts, call.calledAt), call.silences ?? findSilences(audioPath(call.id)).catch(() => null)]);
     const analysis: Analysis = { ...cleanIntel(i, call.turns), ...cleanCoaching(c, call.turns, rubric), version: ANALYSIS_VERSION, model: c.model === i.model ? c.model : `${c.model} and ${i.model}` };
@@ -161,17 +161,17 @@ export async function processCall(call: Call, rescore: boolean) {
     for (const f of analysis.followups) f.done = call.analysis?.followups.some((o) => o.done && o.line === f.line && o.owner === f.owner) ?? false;
     // A WhatsApp reply is newer evidence than the call, so re-scoring keeps the lead and draft it produced.
     const fresh = call.chat.length === 0;
-    set({
+    await set({
       status: "done", error: null, silences, previousScore: call.analysis?.score ?? null, analysis,
       ...(fresh && { lead: { category: analysis.lead.category, reason: analysis.lead.reason }, draft: analysis.whatsapp }),
       stage: call.stage === "New" ? "Contacted" : call.stage,
     });
-    if (fresh && state().autoSend && call.draft && analysis.lead.category !== "not_interested") { sendMessage(call, call.draft, true); save(); }
+    if (fresh && state().autoSend && call.draft && analysis.lead.category !== "not_interested") { sendMessage(call, call.draft, true); await save(); }
   } catch (e) {
     console.error("process failed:", e);
     const error = e instanceof UserError ? e.message : "Something went wrong processing this call. Try again.";
     // A failed re-score must never take away a report that already exists.
-    set(call.analysis && call.lead ? { status: "done", error: `The new analysis did not finish, so this is the previous report. ${error}` } : { status: "error", error });
+    await set(call.analysis && call.lead ? { status: "done", error: `The new analysis did not finish, so this is the previous report. ${error}` } : { status: "error", error });
   }
 }
 
@@ -209,6 +209,6 @@ draft_reply: under 50 words in the customer's language mix and script, only from
     stage: r.intent === "buying_interest" && ["New", "Contacted"].includes(call.stage) ? "Interested" : call.stage,
   });
   if (state().autoSend && !held && call.draft) sendMessage(call, call.draft, true);
-  save();
+  await save();
 }
 

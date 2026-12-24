@@ -24,7 +24,7 @@ export const POST = handler(async (req) => {
   };
   saveAudio(call.id, bytes);
   state().calls.unshift(call);
-  save();
+  await save();
   after(() => processCall(call, false));
   return Response.json({ id: call.id });
 });

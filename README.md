@@ -21,7 +21,9 @@ npm start
 
 Open http://localhost:3210. One demo call is already there. To see the AI work, add `demo/demo_call.mp3` as a new call. The voices, people and company in it are fictional.
 
-Run `npm test` for the scoring checks.
+Data is kept in `data/state.json`. Set `DATABASE_URL` in `.env.local` to use Postgres instead: the table is made for you and filled from that file the first time. Recordings always stay on the computer they were added from.
+
+Run `npm test` for the scoring checks. Set `TEST_DATABASE_URL` to an empty throwaway database to check saving too.
 
 ## How it works
 
@@ -40,4 +42,4 @@ This is a demo. It has no login (the role switch only changes what is shown), Wh
 
 ## On Vercel
 
-The demo call and all pages work. Changes are temporary, because Vercel has no permanent disk: they disappear when the server sleeps. Adding new recordings needs `ffmpeg` and larger uploads than Vercel allows, so do that on your own computer. Set `GEMINI_API_KEY` and `SPEAKCOACH_API_KEY` in the project settings for the AI button, WhatsApp replies and practice links. There is no login, so anyone with the link can use those keys.
+The demo call and all pages work. Set `DATABASE_URL` to a Postgres address to keep changes. Without it they are temporary, because Vercel has no permanent disk. Adding new recordings needs `ffmpeg` and larger uploads than Vercel allows, so do that on your own computer. Set `GEMINI_API_KEY` and `SPEAKCOACH_API_KEY` in the project settings for the AI button, WhatsApp replies and practice links. There is no login, so anyone with the link can use those keys and change or delete the data.

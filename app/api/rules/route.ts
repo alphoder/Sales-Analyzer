@@ -14,6 +14,6 @@ export const POST = handler(async (req) => {
     state().facts = facts;
   }
   if (body.autoSend !== undefined) state().autoSend = body.autoSend === true;
-  save();
+  await save();
   return Response.json({ ok: true });
 });

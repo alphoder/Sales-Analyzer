@@ -1,16 +1,20 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import demo from "../demo/call.json";
+import { interrupted, open, write, type Session } from "./db";
 import { DEFAULT_FACTS, DEFAULT_PEOPLE, DEFAULT_RUBRIC } from "./defaults";
 import { DAY, iso } from "./rows";
 import type { Analysis, Call, State } from "./types";
 
-// ponytail: one JSON file and one Node process. Move to Postgres and a job queue for real call volume.
-// ponytail: Vercel only lets us write to its temp folder, so changes there disappear when the server sleeps. Add a database to keep them.
+// With DATABASE_URL, data lives in Postgres and each request works on its own copy. Without it, one JSON file and one Node process.
+// Vercel only lets us write to its temp folder, so without a database changes there disappear when the server sleeps.
+// ponytail: recordings stay on disk. Move them to object storage, with a job queue, for real call volume.
 const DIR = process.env.VERCEL ? path.join(os.tmpdir(), "sales-analyzer") : path.join(process.cwd(), "data");
 const FILE = path.join(DIR, "state.json");
 const g = globalThis as unknown as { __state?: State };
+const session = new AsyncLocalStorage<Session>();
 
 const blank = "Not mentioned";
 const EMPTY = {
@@ -37,17 +41,26 @@ function demoCall(): Call {
   return c;
 }
 
+const first = (): State => (fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : { calls: [demoCall()], rubric: DEFAULT_RUBRIC, facts: DEFAULT_FACTS, people: DEFAULT_PEOPLE, autoSend: false });
+
+/** Every request runs inside this, including work it leaves running with after(). */
+export const withState = async <T>(fn: () => Promise<T>): Promise<T> => (process.env.DATABASE_URL ? session.run(await open(first, upgrade), fn) : fn());
+
 export function state(): State {
+  const s = session.getStore();
+  if (s) return s.state;
   if (!g.__state) {
-    g.__state = fs.existsSync(FILE) ? (JSON.parse(fs.readFileSync(FILE, "utf8")) as State) : { calls: [demoCall()], rubric: DEFAULT_RUBRIC, facts: DEFAULT_FACTS, people: DEFAULT_PEOPLE, autoSend: false };
+    g.__state = first();
     upgrade(g.__state);
-    for (const c of g.__state.calls)
-      if (["queued", "transcribing", "analysing"].includes(c.status)) Object.assign(c, c.analysis && c.lead ? { status: "done", error: "The new analysis was interrupted, so this is the previous report." } : { status: "error", error: "Processing was interrupted. Try again." });
+    g.__state.calls.forEach(interrupted);
   }
   return g.__state;
 }
 
-export function save() {
+/** Always await this: Vercel may stop the server as soon as a request ends. */
+export async function save() {
+  const s = session.getStore();
+  if (s) return write(s);
   fs.mkdirSync(DIR, { recursive: true });
   fs.writeFileSync(FILE + ".tmp", JSON.stringify(state(), null, 1));
   fs.renameSync(FILE + ".tmp", FILE);
@@ -55,10 +68,10 @@ export function save() {
 
 export const findCall = (id: string): Call | undefined => state().calls.find((c) => c.id === id);
 export const audioPath = (id: string) => (id === demo.id ? path.join(process.cwd(), "demo", "demo_call.mp3") : path.join(DIR, id)); // ids are server-made UUIDs, checked with findCall first
-export const removeCall = (id: string) => {
+export const removeCall = async (id: string) => {
   if (id !== demo.id) fs.rmSync(audioPath(id), { force: true });
   state().calls = state().calls.filter((c) => c.id !== id);
-  save();
+  await save();
 };
 export const saveAudio = (id: string, bytes: Uint8Array) => {
   fs.mkdirSync(DIR, { recursive: true });
