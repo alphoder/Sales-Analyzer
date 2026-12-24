@@ -23,7 +23,7 @@ export function CallsOverTime({ time }: { time: Time }) {
   const [at, setAt] = useState<number | null>(null), top = nice(Math.max(1, ...time.map((t) => t.rows.length)));
   const n = (t: Time[number], k: LeadKind) => t.rows.filter((r) => r.lead === k).length, on = at == null ? null : time[at];
   return (
-    <Figure title="Calls by interest" legend hint={on ? `${on.label}: ${on.rows.length} calls, ${KINDS.map((k) => `${n(on, k)} ${LEADS[k].toLowerCase()}`).join(", ")}` : `${time.reduce((s, t) => s + t.rows.length, 0)} calls. Point at a column for details.`}
+    <Figure title="Calls by lead temperature" legend hint={on ? `${on.label}: ${on.rows.length} calls, ${KINDS.map((k) => `${n(on, k)} ${LEADS[k].toLowerCase()}`).join(", ")}` : `${time.reduce((s, t) => s + t.rows.length, 0)} calls. Point at a column for details.`}
       head={["Date", ...KINDS.map((k) => LEADS[k])]} rows={time.map((t) => [t.label, ...KINDS.map((k) => n(t, k))])}>
       <div className="plot"><span className="tick" style={{ bottom: "100%" }}>{top}</span><span className="tick" style={{ bottom: "50%" }}>{top / 2}</span>
         <div className="colset" onMouseLeave={() => setAt(null)}>{time.map((t, i) => <div key={t.at} className={at === i ? "on" : ""} onMouseEnter={() => setAt(i)}><span style={{ height: `${(100 * t.rows.length) / top}%` }}>{[...KINDS].reverse().map((k) => n(t, k) > 0 && <i key={k} className={`k-${k}`} style={{ flex: n(t, k) }} />)}</span></div>)}</div></div>

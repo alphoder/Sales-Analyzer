@@ -2,12 +2,11 @@
 
 Upload a sales call and get two reports: how the caller did, scored against the manager's rules, and what the customer wants and how to convert them. Both save as one PDF. Every tag, score and mistake links to the moment in the recording.
 
-- **Easy to use:** each home page shows the few things to do now, in plain words. Graphs, extra columns and long report sections open with one press
 - **Three views:** sales caller, manager and admin
-- **Find anything:** filters, sorting and CSV downloads on customers, team, calls to make, promises, silent time, passed-on calls and what customers say
+- **Find anything:** filters, sorting and CSV downloads on leads, people, re-approach, follow-ups, dead air, transfers and insights
 - **WhatsApp:** send automatically, or verify each message first. Each message shows its category and cost
 - **AI analysis button:** suggests what to do next for a team, a caller or one customer
-- **Practice:** SpeakCoach practice for the weakest rule, and a brief for the live call helper
+- **Coaching loop:** SpeakCoach practice for the weakest rule, and a brief for the live call helper
 
 ## Run it
 

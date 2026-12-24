@@ -3,13 +3,12 @@ import { ShieldCheck, Zap } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Head, LeadTag, nameOf, useStore } from "@/components/shell";
-import { Fold } from "@/components/home";
 import { WhatsApp } from "@/components/whatsapp";
 import { FREE_SERVICE, GUIDE, monthlyCost, RATES, RATES_FROM, rupees } from "@/lib/waba";
 
 const MODES = [
-  [false, ShieldCheck, "Verify before sending", "The AI writes. You read it and press send."],
-  [true, Zap, "Automatic", "The AI writes and sends by itself. Hard questions still wait for you."],
+  [false, ShieldCheck, "Verify before sending", "The AI writes each message. A person checks and approves it."],
+  [true, Zap, "Automatic", "The AI writes and sends by itself. Prices, claims and complaints still wait for a person."],
 ] as const;
 
 export default function Page() {
@@ -21,7 +20,7 @@ export default function Page() {
   const choose = async (auto: boolean) => { try { await post("/api/rules", { autoSend: auto }); toast(auto ? "Automatic is on for new messages." : "Every message now needs approval."); } catch (e) { toast((e as Error).message); } };
   return (
     <>
-      <Head title="WhatsApp" sub={manager ? "Pick one of these two, then press Play demo chat." : "Your follow-up chats. Your manager chooses how messages are sent."} />
+      <Head title="WhatsApp" sub={manager ? "Choose how follow-ups are sent, then watch a conversation run." : "Your follow-up chats. Your manager chooses how messages are sent."} />
       <div className="two" role="radiogroup" aria-label="Sending mode" style={{ marginBottom: 20 }}>{MODES.map(([auto, Icon, title, text]) => (
         <button key={title} role="radio" aria-checked={autoSend === auto} disabled={!manager} className="card mode" onClick={() => choose(auto)}><span className="tile"><Icon size={20} /></span><span><b>{title}</b><span className="mute">{text}</span></span></button>))}
       </div>
@@ -32,7 +31,7 @@ export default function Page() {
         </div>
         <WhatsApp key={call.id} call={call} wide />
       </div> : <div className="card"><p className="mute">No chats yet. A chat starts after a call is analysed.</p></div>}
-      <Fold title="What does a message cost?"><Costs /></Fold>
+      <Costs />
     </>
   );
 }
@@ -41,7 +40,7 @@ function Costs() {
   const [n, setN] = useState({ customers: 10000, replies: 3, numbers: 1 }), m = monthlyCost(n.customers, n.replies, n.numbers);
   const Num = ({ k, text, max }: { k: keyof typeof n; text: string; max: number }) => <label className="field">{text}<input className="in" type="number" min={k === "numbers" ? 1 : 0} max={max} value={n[k]} onChange={(e) => setN({ ...n, [k]: Math.min(max, Math.max(0, Math.floor(Number(e.target.value) || 0))) })} /></label>;
   return (
-    <div className="two" >
+    <div className="two" style={{ marginTop: 20 }}>
       <div className="card"><h2>Which category is a message in?</h2><p className="mute" style={{ margin: "4px 0 10px" }}>The app labels every message by these rules. Meta has the final say on templates and can move one to Marketing.</p>
         <div className="scroll"><table><thead><tr><th>Category</th><th>When it applies</th><th className="num">Each</th></tr></thead><tbody>{GUIDE.map((g) => <tr key={g.category}><td><b>{g.name}</b></td><td>{g.when}<br /><span className="small mute">{g.example}</span></td><td className="num">{rupees(RATES[g.category], 4)}</td></tr>)}</tbody></table></div>
         <p className="small mute" style={{ marginTop: 10 }}>Meta&apos;s INR rates for India from {RATES_FROM}, before GST and any provider fee. You pay only for delivered messages. The first {FREE_SERVICE.toLocaleString("en-IN")} service messages a month on each number are free.</p></div>

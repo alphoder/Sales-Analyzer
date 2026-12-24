@@ -1,5 +1,5 @@
 "use client";
-import { ArrowLeftRight, AudioLines, Bell, BookOpen, CalendarCheck, CalendarDays, CirclePlus, Dumbbell, Ellipsis, Flame, House, Lightbulb, ListChecks, MessageCircle, Mic, Monitor, Moon, PhoneCall, Server, Sun, UserCog, Users, UsersRound, VolumeX, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, AudioLines, Bell, BookOpen, CalendarCheck, CalendarDays, ChartColumn, CirclePlus, Flame, Lightbulb, ListChecks, MessageCircle, Mic, Monitor, Moon, Phone, PhoneForwarded, Repeat, Server, Sun, UserCog, Users, UsersRound, VolumeX, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, Fragment, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
@@ -12,22 +12,19 @@ export { nameOf };
 
 // ponytail: roles only change what is shown. There is no login, so add one with server-side checks before real use.
 type NavLink = readonly [href: string, label: string, icon: LucideIcon];
-const HOME: NavLink = ["/dashboard", "Home", House], CALL: NavLink = ["/reapproach", "Call now", PhoneCall], CUSTOMERS: NavLink = ["/leads", "Customers", Users], CHAT: NavLink = ["/whatsapp", "WhatsApp", MessageCircle], PRACTICE: NavLink = ["/loop", "Practice", Dumbbell];
-const CALLS: NavLink = ["/calls", "Calls", Mic], DAY: NavLink[] = [["/calendar", "Calendar", CalendarDays], ["/followups", "Promises", CalendarCheck], ["/new", "Add a call", CirclePlus]];
-/** Five everyday pages stay in view. Everything else is one press away under More. */
-const MAIN: Record<Role, NavLink[]> = { caller: [HOME, CALL, CUSTOMERS, CHAT, PRACTICE], manager: [HOME, CALL, ["/team", "Team", UsersRound], CUSTOMERS, CHAT], admin: [HOME, CALL, ["/team", "Team", UsersRound], CUSTOMERS, CHAT] };
+const FOLLOW: NavLink[] = [["/calendar", "Calendar", CalendarDays], ["/reapproach", "Re-approach", PhoneForwarded], ["/followups", "Follow-ups", CalendarCheck], ["/whatsapp", "WhatsApp", MessageCircle]];
 const STAFF: [string, NavLink[]][] = [
-  ["Every day", [CALLS, ...DAY]],
-  ["Learn", [PRACTICE, ["/insights", "What customers say", Lightbulb], ["/dead-air", "Silent time", VolumeX], ["/transfers", "Passed-on calls", ArrowLeftRight]]],
-  ["Settings", [["/rules", "Call rules", ListChecks], ["/facts", "Product facts", BookOpen]]],
+  ["WORKSPACE", [["/dashboard", "Overview", ChartColumn], ["/team", "People", UsersRound], ["/", "Calls", Mic], ["/leads", "Leads", Users], ...FOLLOW]],
+  ["QUALITY", [["/loop", "Coaching Loop", Repeat], ["/insights", "Customer Insights", Lightbulb], ["/dead-air", "Dead Air", VolumeX], ["/transfers", "Call Transfers", ArrowLeftRight]]],
+  ["SETUP", [["/new", "Add a Call", CirclePlus], ["/rules", "Scoring Rules", ListChecks], ["/facts", "Product Facts", BookOpen]]],
 ];
-const MORE: Record<Role, [string, NavLink[]][]> = {
-  caller: [["Every day", [CALLS, ...DAY]]],
+const NAV: Record<Role, [string, NavLink[]][]> = {
+  caller: [["MY WORK", [["/dashboard", "My Dashboard", ChartColumn], ["/", "My Calls", Mic], ["/leads", "My Leads", Users], ...FOLLOW, ["/loop", "Coaching Loop", Repeat], ["/new", "Add a Call", CirclePlus]]]],
   manager: STAFF,
-  admin: [...STAFF, ["Admin", [["/people", "People and roles", UserCog], ["/recordings", "Recordings", AudioLines], ["/system", "System check", Server]]]],
+  admin: [...STAFF, ["SYSTEM", [["/system", "System Health", Server], ["/people", "Access & Mapping", UserCog], ["/recordings", "Recordings", AudioLines]]]],
 };
-const here = (href: string, path: string) => path === href || path.startsWith(`${href}/`);
-const allowed = (role: Role, path: string) => [...MAIN[role], ...MORE[role].flatMap(([, l]) => l)].some(([href]) => here(href, path));
+const allowed = (role: Role, path: string) =>
+  NAV[role].some(([, links]) => links.some(([href]) => href === path)) || path.startsWith("/calls/");
 
 type Ctx = State & { me: Person; rows: Row[]; serviceSent: number; filters: Filters; setFilters: (f: Filters) => void; refresh: () => Promise<void>; post: (path: string, body?: unknown) => Promise<void>; toast: (t: string) => void };
 const Store = createContext<Ctx | null>(null);
@@ -71,7 +68,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const people = state?.people ?? [];
   const me = people.find((p) => p.id === viewer) ?? people.find((p) => p.role === "manager");
   const role = me?.role ?? "manager";
-  const view = (id?: string) => { if (!id) return toast("Nobody has this role yet. Add someone in People and roles."); localStorage.viewer = id; setViewer(id); setFilters({}); router.push("/dashboard"); };
+  const view = (id?: string) => { if (!id) return toast("Nobody has this role yet. Add someone in People & Roles."); localStorage.viewer = id; setViewer(id); setFilters({}); router.push("/dashboard"); };
   // A caller sees their own calls and a team lead sees their team's. Every page reads from here, so the filter lives in one place.
   const under = new Set(me?.role === "manager" && me.reportsTo ? team(me.id, people).map((p) => p.name) : []);
   const mine = (caller: string) => (role === "caller" ? caller === me?.name : role === "admin" || !me?.reportsTo || under.has(caller));
@@ -82,18 +79,17 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const alerts = done.filter((c) => c.alert);
   const hot = rows.filter((r) => r.lead === "hot").length;
 
-  const extra = MORE[role].flatMap(([, l]) => l);
-  // On a phone the More menu covers the page, so it closes once something is chosen.
-  const item = ([href, label, Icon]: NavLink) => <Link key={href} href={href} aria-current={here(href, path) ? "page" : undefined} onClick={(e) => { const d = e.currentTarget.closest("details"); if (d && innerWidth <= 820) d.open = false; }}><Icon size={20} />{label}</Link>;
-
   return (
     <div className="shell">
       <aside className="side">
         <Link href="/dashboard" className="brand"><span className="tile"><Mic size={16} /></span>Sales Analyzer</Link>
         <nav aria-label="Main">
-          {MAIN[role].map(item)}
-          <details className="more"><summary className={extra.some(([href]) => here(href, path)) ? "on" : ""}><Ellipsis size={20} />More</summary>
-            <div>{MORE[role].map(([title, links]) => <section key={title} aria-label={title}><h2>{title}</h2>{links.map(item)}</section>)}</div></details>
+          {NAV[role].map(([title, links]) => [
+            <h2 key={title}>{title}</h2>,
+            ...links.map(([href, label, Icon]) => (
+              <Link key={href} href={href} aria-current={path === href || (href === "/" && path.startsWith("/calls")) ? "page" : undefined}><Icon size={16} />{label}</Link>
+            )),
+          ])}
         </nav>
         <div className="foot">
           <div className="theme" role="group" aria-label="Theme">
@@ -112,12 +108,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
             </div>
             {people.filter((p) => p.role === role).length > 1 && <select className="in" aria-label="Person" value={me.id} onChange={(e) => view(e.target.value)}>{people.filter((p) => p.role === role).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>}
           </div>}
-          {alerts[0] && <Link className="chip ring" href={`/calls/${alerts[0].id}`}><Bell size={16} />{alerts.length} {alerts.length === 1 ? "needs" : "need"} you</Link>}
-          <Link className="chip" href="/leads?lead=hot"><Flame size={16} className="flame" />{hot} hot</Link>
+          <>
+          <Link className={`chip round ${alerts.length ? "ring" : ""}`} href={alerts[0] ? `/calls/${alerts[0].id}` : "/leads"} aria-label={`${alerts.length} alerts`} title={alerts.length ? "Customer needs a call" : "No alerts"}><Bell size={15} /></Link>
+          <Link className="chip" href="/leads?lead=hot" aria-label={`${hot} hot leads`} title="Hot leads"><Flame size={15} className="flame" />{hot}</Link>
+          <Link className="chip" href="/leads" aria-label={`${rows.length} calls scored`} title="Calls scored"><Phone size={14} />{rows.length}</Link></>
+          <span className="avatar blue" aria-hidden="true">{me?.name[0]}</span>
         </div>
         {!state || !me ? <p className="mute">Loading…</p>
           : allowed(role, path) ? <Store value={{ ...state, calls, me, rows, serviceSent: serviceSentThisMonth(state.calls, Date.now()), filters, setFilters, refresh, post, toast }}><Fragment key={me.id}>{children}</Fragment></Store>
-          : <><Head title="This page is not for you" sub={`It is not part of the ${ROLES[role].toLowerCase()} view.`} /><Link className="btn primary" href="/dashboard">Go home</Link></>}
+          : <><Head title="Not in this view" sub={`This page is not part of the ${ROLES[role].toLowerCase()} view.`} /><Link className="btn primary" href="/dashboard">Go to dashboard</Link></>}
       </main>
       <div id="toast" role="status">{msg}</div>
     </div>
@@ -129,10 +128,10 @@ export function Head({ title, sub, children }: { title: React.ReactNode; sub: st
 }
 
 export function LeadTable({ rows }: { rows: Row[] }) {
-  if (!rows.length) return <p className="mute">Nobody here yet.</p>;
+  if (!rows.length) return <p className="mute">No leads here yet.</p>;
   return (
     <div className="scroll"><table>
-      <thead><tr><th>Customer</th><th>Caller</th><th>Interest</th><th>Stage</th><th className="num">Score</th></tr></thead>
+      <thead><tr><th>Customer</th><th>Caller</th><th>Lead</th><th>Stage</th><th className="num">Score</th></tr></thead>
       <tbody>{rows.map((r) => (
         <tr key={r.key}>
           <td>{r.id ? <Link href={`/calls/${r.id}`}>{r.customer}</Link> : <>{r.customer} <span className="small mute">Sample</span></>}</td>

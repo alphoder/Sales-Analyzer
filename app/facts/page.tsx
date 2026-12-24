@@ -12,7 +12,7 @@ export default function Facts() {
   }
   return (
     <form onSubmit={save}>
-      <Head title="Product facts" sub="The AI may only say these things about your plans."><button className="btn primary" disabled={saving}>{saving ? "Saving…" : "Save facts"}</button></Head>
+      <Head title="Product facts" sub="Coaching and WhatsApp drafts are told to use only these claims."><button className="btn primary" disabled={saving}>{saving ? "Saving…" : "Save facts"}</button></Head>
       <div className="card"><textarea className="in" aria-label="Approved product facts" rows={16} maxLength={8000} value={text} onChange={(e) => setText(e.target.value)} /></div>
     </form>
   );

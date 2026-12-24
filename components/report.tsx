@@ -30,30 +30,30 @@ export function CallReport({ call, play }: Props) {
       <Top title="Call Report" sub="How you called" call={call} />
       <section className="verdict"><Ring score={a.score} tone={tone} label="Call score" />
         <div><span className={`tag fill ${tone}`}>{BANDS[gradeOf(a.score)]}</span><h2>{v.text}</h2>
-          <p className="mute">Pass mark {PASS_MARK}. {v.rulesPassed} of {a.criteria.length} rules passed · {v.serious} serious {v.serious === 1 ? "mistake" : "mistakes"} · {clock(call.seconds)} call</p></div></section>
+          <p className="mute">Pass mark {PASS_MARK}. {v.rulesPassed} of {a.criteria.length} rules passed · {v.serious} serious {v.serious === 1 ? "breach" : "breaches"} · {clock(call.seconds)} call</p></div></section>
       <p>{a.story || a.summary}</p>
       {a.turning && <div className="moment"><T line={a.turning.line} /><p><b>The moment it turned:</b> {a.turning.what}</p></div>}
 
       {a.next_time.length > 0 && <section><h2>What to do next time</h2><ol className="next">{a.next_time.map((n) => <li key={n.action}><b>{n.action}</b><p className="mute"><T line={n.line} /> {n.why}</p></li>)}</ol></section>}
       {a.reapproach.opening_line && !call.optedOut && <div className="better"><b>Open the next call with</b>“{a.reapproach.opening_line}”</div>}
 
-      <section><h2>What went wrong</h2><p className="mute small">In the order they happened.<span className="noprint"> Press a time to hear it.</span></p>
+      <section><h2>Moments that cost you</h2><p className="mute small">In the order they happened.<span className="noprint"> Press a time to hear it.</span></p>
         {moments.length ? moments.map((m, i) => <div className="cost" key={i}><div className="moment"><T line={m.line} /><p><b>{i + 1}. {m.criterion}</b>{m.severity === "critical" && <span className="tag hot" style={{ marginLeft: 8 }}>Serious</span>}<br />{m.problem}</p></div>
           <div className="pair"><div className="said plain"><b>You said</b>“{call.turns[m.line].text}”</div><div className="better"><b>Say instead</b>“{m.better}”</div></div></div>) : <p>None found.</p>}</section>
 
-      {a.call_marks.length > 0 && <details className="fold"><summary><h2>Highlights</h2></summary><section>{a.call_marks.map((m) => <div className="moment" key={m.tag}><T line={m.line} /><p><Tags tags={[m.tag]} /> <span className="mute">{m.note}</span></p></div>)}</section></details>}
-      <details className="fold"><summary><h2>All my marks</h2></summary><section><p className="mute small">Weakest first. A rule passes at {RULE_PASS * 100}% of its points, marked by the line.</p>
+      {a.call_marks.length > 0 && <section><h2>Highlights</h2>{a.call_marks.map((m) => <div className="moment" key={m.tag}><T line={m.line} /><p><Tags tags={[m.tag]} /> <span className="mute">{m.note}</span></p></div>)}</section>}
+      <section><h2>Score breakdown</h2><p className="mute small">Weakest first. A rule passes at {RULE_PASS * 100}% of its points, marked by the line.</p>
         {rules.map((r) => { const ok = r.score >= r.max * RULE_PASS; return <div className="rulebar" key={r.id}><div className="row between"><b>{r.name}</b><span className={ok ? "mute" : "bad"}>{r.score}/{r.max} · {Math.round((100 * r.max) / total)}% of score</span></div>
-          <div className="meter"><i style={{ width: `${(100 * r.score) / r.max}%`, background: `hsl(var(--${ok ? "green" : "red"}))` }} /><u style={{ left: `${RULE_PASS * 100}%` }} /></div><p className="mute small">{r.comment}</p></div>; })}</section></details>
+          <div className="meter"><i style={{ width: `${(100 * r.score) / r.max}%`, background: `hsl(var(--${ok ? "green" : "red"}))` }} /><u style={{ left: `${RULE_PASS * 100}%` }} /></div><p className="mute small">{r.comment}</p></div>; })}</section>
 
-      <details className="fold"><summary><h2>How you talked</h2></summary><section><p className="mute small">Measured from the transcript and the recording.</p>
+      <section><h2>How you talked</h2><p className="mute small">Measured from the transcript and the recording.</p>
         <div><div className="meter tall"><i style={{ width: `${s.talk}%` }} /><em /></div><div className="row between small"><span>You {s.talk}%</span><span className="mute">Aim for 45 to 65%</span><span>Customer {100 - s.talk}%</span></div></div>
         <div className="grid four">{([["Questions asked", s.questions], ["Filler words", s.fillers], ["Long silences", call.silences?.length ?? "Not measured"], ["Customer mood", `${MOODS[a.sentiment.start]} to ${MOODS[a.sentiment.end].toLowerCase()}`]] as const).map(([k, x]) => <div className="card stat" key={k}><span className="mute small">{k}</span><b className={typeof x === "string" ? "words" : ""}>{x}</b></div>)}</div>
-        <div className={v.serious ? "said" : "better"}><b>Honesty check: {v.serious ? "failed" : "passed"}</b>{v.serious ? moments.filter((m) => m.severity === "critical").map((m) => m.problem).join(" ") : "No misleading or unsupported claims were found."}</div></section></details>
+        <div className={v.serious ? "said" : "better"}><b>Integrity check: {v.serious ? "failed" : "passed"}</b>{v.serious ? moments.filter((m) => m.severity === "critical").map((m) => m.problem).join(" ") : "No misleading or unsupported claims were found."}</div></section>
 
       {(a.keep || a.strengths.length > 0) && <section><h2>Keep doing</h2><p>{a.keep || a.strengths.join(" ")}</p></section>}
-      {a.drill.text && <div className="card drill"><b>Try this: {a.drill.title}</b><p>{a.drill.text}</p></div>}
-      {rules[0] && rules[0].score < rules[0].max && <section><h2>Practise this now</h2><p className="mute small">Your weakest skill is {rules[0].name.toLowerCase()}.</p><Practice rule={rules[0].id} /></section>}
+      {a.drill.text && <div className="card drill"><b>Drill: {a.drill.title}</b><p>{a.drill.text}</p></div>}
+      {rules[0] && rules[0].score < rules[0].max && <section><h2>Practise in SpeakCoach</h2><p className="mute small">For your weakest rule: {rules[0].name.toLowerCase()}.</p><Practice rule={rules[0].id} /></section>}
     </article>
   );
 }
@@ -69,30 +69,30 @@ export function CustomerReport({ call, play }: Props) {
   const stop = call.optedOut || lead.category === "not_interested";
   return (
     <article className="report">
-      <Top title="Customer Report" sub="What they want, and how to win them" call={call} />
+      <Top title="Customer Report" sub="What they want, and how to convert them" call={call} />
       <section className="verdict">{score != null && <Ring score={score} tone={tone} label="Lead score" />}
         <div><LeadTag lead={lead.category} /><h2>{moved ? `${LEADS[lead.category]} since the WhatsApp chat` : `${LEADS[lead.category]} lead`}</h2><p className="mute">{score != null && <>Hot from {HOT_FROM}, warm from {WARM_FROM}. {!moved && gap}</>}{moved && ` The call alone made it ${LEADS[a.lead.category].toLowerCase()}.`}</p></div></section>
 
       {a.asks.length > 0 && <section><h2>What they are asking for</h2>{a.asks.map((q, i) => <div className="moment" key={i}><T line={q.line} /><p><b>{q.ask}</b> <span className={`tag ${q.answered === "yes" ? "good" : q.answered === "partly" ? "warm" : "hot"}`}>{q.answered === "yes" ? "Answered" : q.answered === "partly" ? "Partly answered" : "Still open"}</span><br /><span className="mute">{q.answered === "yes" ? "" : "Tell them: "}{q.answer}</span></p></div>)}</section>}
-      <section><h2>How to win them</h2>
+      <section><h2>Why this lead is {LEADS[lead.category].toLowerCase()}</h2>
+        <div className="moment">{!moved && <T line={a.lead.line ?? -1} />}<p>{lead.reason}</p></div>
+        {a.factors.map((f) => <div className="rulebar" key={f.id}><div className="row between"><span><b>{FACTORS[f.id][0]}</b> <span className="mute small">{FACTORS[f.id][1]}</span></span><span className="mute">{f.score}/20</span></div>
+          <div className="meter"><i style={{ width: `${f.score * 5}%` }} /></div><p className="mute small">{f.line >= 0 && <T line={f.line} />} {f.reason}</p></div>)}</section>
+      {a.signals.length > 0 && <section><h2>Buying signals</h2>{a.signals.map((x, i) => <div className="moment" key={i}><T line={x.line} /><p>“{call.turns[x.line].text}”<br /><span className="mute">{x.why}</span></p></div>)}</section>}
+      {a.objections.length > 0 && <section><h2>What is holding them back</h2>{a.objections.map((o, i) => <div className="moment" key={i}><T line={o.line} /><p><b>{o.type}</b> <span className={`tag ${o.handled === "well" ? "good" : o.handled === "partly" ? "warm" : "hot"}`}>{o.handled === "well" ? "Answered well" : o.handled === "partly" ? "Partly answered" : "Answered poorly"}</span><br />“{call.turns[o.line].text}”</p></div>)}</section>}
+
+      <section><h2>Who they are</h2><p>{a.summary}</p>
+        {person.length > 0 && <dl>{person.map(([k, x]) => <div key={k} style={{ display: "contents" }}><dt>{k}</dt><dd>{x}</dd></div>)}</dl>}
+        {a.person_marks.map((m) => <div className="moment" key={m.tag}><T line={m.line} /><p><b>{m.tag}</b><br /><span className="mute">{m.note}</span></p></div>)}
+        <div className="grid facts">{facts.map(([k, x]) => <div key={k}><span className="mute small">{k}</span><p>{x}</p></div>)}</div></section>
+
+      <section><h2>How to convert them</h2>
         {stop ? <p className="said"><b>Do not contact</b>{lead.reason}</p> : <>
           <p><b>{call.alert ?? `${WHEN[a.reapproach.when]}:`}</b> {a.next_action}</p>
           {a.to_hot && <div className="better"><b>What would make them ready to buy</b>{a.to_hot}{weakest && ` The weakest point is ${FACTORS[weakest.id][0].toLowerCase()}, at ${weakest.score} of 20.`}</div>}
           {a.plan.length > 0 && <ol className="next">{a.plan.map((p) => <li key={p.step}><b>{p.step}</b> <span className="tag">{p.when}</span>{p.say && <p className="mute">“{p.say}”</p>}</li>)}</ol>}
           {a.missing.length > 0 && <div><b>Ask them</b><ul className="dots">{a.missing.map((m) => <li key={m}>{m}</li>)}</ul></div>}
           {a.avoid && <div className="said"><b>What would lose them</b>{a.avoid}</div>}</>}</section>
-      <details className="fold"><summary><h2>Why this customer is {LEADS[lead.category].toLowerCase()}</h2></summary><section>
-        <div className="moment">{!moved && <T line={a.lead.line ?? -1} />}<p>{lead.reason}</p></div>
-        {a.factors.map((f) => <div className="rulebar" key={f.id}><div className="row between"><span><b>{FACTORS[f.id][0]}</b> <span className="mute small">{FACTORS[f.id][1]}</span></span><span className="mute">{f.score}/20</span></div>
-          <div className="meter"><i style={{ width: `${f.score * 5}%` }} /></div><p className="mute small">{f.line >= 0 && <T line={f.line} />} {f.reason}</p></div>)}</section></details>
-      {a.signals.length > 0 && <details className="fold"><summary><h2>Good signs</h2></summary><section>{a.signals.map((x, i) => <div className="moment" key={i}><T line={x.line} /><p>“{call.turns[x.line].text}”<br /><span className="mute">{x.why}</span></p></div>)}</section></details>}
-      {a.objections.length > 0 && <section><h2>What is holding them back</h2>{a.objections.map((o, i) => <div className="moment" key={i}><T line={o.line} /><p><b>{o.type}</b> <span className={`tag ${o.handled === "well" ? "good" : o.handled === "partly" ? "warm" : "hot"}`}>{o.handled === "well" ? "Answered well" : o.handled === "partly" ? "Partly answered" : "Answered poorly"}</span><br />“{call.turns[o.line].text}”</p></div>)}</section>}
-
-      <details className="fold"><summary><h2>Who they are</h2></summary><section><p>{a.summary}</p>
-        {person.length > 0 && <dl>{person.map(([k, x]) => <div key={k} style={{ display: "contents" }}><dt>{k}</dt><dd>{x}</dd></div>)}</dl>}
-        {a.person_marks.map((m) => <div className="moment" key={m.tag}><T line={m.line} /><p><b>{m.tag}</b><br /><span className="mute">{m.note}</span></p></div>)}
-        <div className="grid facts">{facts.map(([k, x]) => <div key={k}><span className="mute small">{k}</span><p>{x}</p></div>)}</div></section></details>
-
       <section><h2>Promises to keep</h2>{a.followups.length ? a.followups.map((f, i) => <label key={i} className="row" style={{ flexWrap: "nowrap", alignItems: "flex-start" }}><input type="checkbox" checked={!!f.done} style={{ marginTop: 4 }} onChange={(e) => post(`/api/calls/${call.id}/followup`, { index: i, done: e.target.checked }).catch((x) => toast(x.message))} />
         <span>{f.task} <span className="mute">{f.owner === "caller" ? call.caller : "Customer"}, {f.due_date ? `due ${day(f.due_date)}` : "no date"}</span></span></label>) : <p className="mute">None agreed on the call.</p>}</section>
     </article>

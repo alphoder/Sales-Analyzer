@@ -14,7 +14,7 @@ export default function People() {
   const options = (Object.keys(ROLES) as Role[]).map((r) => <option key={r} value={r}>{ROLES[r]}</option>);
   return (
     <>
-      <Head title="People and roles" sub="Who is in the team, and who they report to." />
+      <Head title="Access & mapping" sub="Who can see what, which floor they sit on, and who they report to." />
       <form className="card row" style={{ marginBottom: 20, alignItems: "flex-end" }} onSubmit={async (e) => { e.preventDefault(); if (await save([...people, { name, role }], `${name.trim()} added.`)) setName(""); }}>
         <label className="field" style={{ flex: "1 1 220px" }}>Name<input className="in" value={name} onChange={(e) => setName(e.target.value)} required maxLength={60} autoComplete="off" /></label>
         <label className="field">Role<select className="in" value={role} onChange={(e) => setRole(e.target.value as Role)}>{options}</select></label>

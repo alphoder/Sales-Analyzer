@@ -14,7 +14,6 @@ export const secs = (t: string) => t.split(":").reduce((a, b) => a * 60 + (Numbe
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 export const iso = (ms: number) => new Date(ms).toLocaleDateString("en-CA"); // YYYY-MM-DD in local time
 export const DAY = 86_400_000;
-export const WHEN_ORDER = Object.keys(WHEN) as When[]; // soonest first
 const sum = (n: number[]) => n.reduce((a, b) => a + b, 0);
 export const share = (part: number, whole: number) => (whole ? Math.round((100 * part) / whole) : 0);
 
@@ -35,7 +34,7 @@ export const BANDS: Record<string, string> = { A: "Excellent", B: "Good", C: "De
 export function verdict(a: Pick<Analysis, "score" | "mistakes" | "criteria">) {
   const serious = a.mistakes.filter((m) => m.severity === "critical").length, short = PASS_MARK - a.score;
   return { serious, pass: short <= 0 && !serious, rulesPassed: a.criteria.filter((c) => c.score >= c.max * RULE_PASS).length,
-    text: short > 0 ? `${short} ${short === 1 ? "point" : "points"} short of a pass.` : serious ? "Scored enough, but a serious mistake means it fails." : "This call passes." };
+    text: short > 0 ? `${short} ${short === 1 ? "point" : "points"} short of a pass.` : serious ? "Scored enough, but a serious breach means it fails." : "This call passes." };
 }
 
 export const known = (s: string) => !/^(not mentioned|unknown|n\/a)?$/i.test(s.trim());
@@ -55,21 +54,21 @@ export function toRow(c: Call, people: Person[]): Row {
 const same = (s: string[]) => s.map((x) => [x, x] as [string, string]);
 type Filter = { key: string; label: string; more?: boolean; options: [string, string][]; test: (r: Row, v: string) => boolean };
 export const FILTERS: Filter[] = [
-  { key: "duration", label: "Duration", more: true, options: [["0-2", "Under 2 min"], ["2-5", "2 to 5 min"], ["5-10", "5 to 10 min"], ["10-20", "10 to 20 min"], ["20-9999", "20+ min"]], test: (r, v) => { const [a, b] = v.split("-").map(Number); return r.minutes >= a && r.minutes < b; } },
-  { key: "grade", label: "Grade", more: true, options: same(GRADES), test: (r, v) => r.grade === v },
-  { key: "lead", label: "Interest", options: Object.entries(LEADS), test: (r, v) => r.lead === v },
-  { key: "when", label: "When to call", more: true, options: Object.entries(WHEN), test: (r, v) => r.when === v },
-  { key: "remark", label: "Remark", more: true, options: same(REMARKS), test: (r, v) => r.remark === v },
-  { key: "tag", label: "Person tag", more: true, options: same(PERSON_TAGS), test: (r, v) => r.tags.includes(v) },
-  { key: "calltag", label: "Call tag", more: true, options: same(CALL_TAGS), test: (r, v) => r.callTags.includes(v) },
-  { key: "stage", label: "Stage", more: true, options: same(STAGES), test: (r, v) => r.stage === v },
+  { key: "duration", label: "Duration", options: [["0-2", "Under 2 min"], ["2-5", "2 to 5 min"], ["5-10", "5 to 10 min"], ["10-20", "10 to 20 min"], ["20-9999", "20+ min"]], test: (r, v) => { const [a, b] = v.split("-").map(Number); return r.minutes >= a && r.minutes < b; } },
+  { key: "grade", label: "Grade", options: same(GRADES), test: (r, v) => r.grade === v },
+  { key: "lead", label: "Temperature", options: Object.entries(LEADS), test: (r, v) => r.lead === v },
+  { key: "when", label: "Re-approach", options: Object.entries(WHEN), test: (r, v) => r.when === v },
+  { key: "remark", label: "Remark", options: same(REMARKS), test: (r, v) => r.remark === v },
+  { key: "tag", label: "Person tag", options: same(PERSON_TAGS), test: (r, v) => r.tags.includes(v) },
+  { key: "calltag", label: "Call tag", options: same(CALL_TAGS), test: (r, v) => r.callTags.includes(v) },
+  { key: "stage", label: "Stage", options: same(STAGES), test: (r, v) => r.stage === v },
   { key: "profession", label: "Profession", more: true, options: same(PROFESSIONS), test: (r, v) => r.profession === v },
   { key: "age", label: "Age group", more: true, options: same(AGES), test: (r, v) => r.age === v },
   { key: "objection", label: "Objection", more: true, options: same(OBJECTIONS), test: (r, v) => r.objections.some((o) => o.type === v) },
   { key: "missed", label: "Badly handled objection", more: true, options: [["yes", "Yes"], ["no", "No"]], test: (r, v) => r.objections.some((o) => o.handled === "poorly") === (v === "yes") },
   { key: "serious", label: "Serious breach", more: true, options: [["yes", "Yes"], ["no", "No"]], test: (r, v) => r.serious > 0 === (v === "yes") },
   { key: "mood", label: "Mood at end", more: true, options: Object.entries(MOODS), test: (r, v) => r.mood === v },
-  { key: "dead", label: "Silent time", more: true, options: [["0", "Under 5%"], ["5", "5 to 15%"], ["15", "Over 15%"]], test: (r, v) => (v === "0" ? r.dead < 5 : v === "5" ? r.dead >= 5 && r.dead <= 15 : r.dead > 15) },
+  { key: "dead", label: "Dead air", more: true, options: [["0", "Under 5%"], ["5", "5 to 15%"], ["15", "Over 15%"]], test: (r, v) => (v === "0" ? r.dead < 5 : v === "5" ? r.dead >= 5 && r.dead <= 15 : r.dead > 15) },
   { key: "talk", label: "Caller talk time", more: true, options: [["low", "Under 45%"], ["ok", "45 to 65%"], ["high", "Over 65%"]], test: (r, v) => (v === "low" ? r.talk < 45 : v === "high" ? r.talk > 65 : r.talk >= 45 && r.talk <= 65) },
   { key: "transfer", label: "Transferred", more: true, options: [["yes", "Yes"], ["no", "No"]], test: (r, v) => !!r.transfer === (v === "yes") },
   { key: "rival", label: "Competitor named", more: true, options: [["yes", "Yes"], ["no", "No"]], test: (r, v) => !!r.competitor === (v === "yes") },
