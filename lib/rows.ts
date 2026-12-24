@@ -104,6 +104,13 @@ export function stats(rows: Row[], base: Row[] = rows) {
   };
 }
 export type Stats = ReturnType<typeof stats>;
+/** One period next to the same number of days before it. Changes are in points, so periods with fewer calls still compare fairly. */
+export function compare(rows: Row[], days: string, now: number) {
+  const at = (t: number) => { const r = inPeriod(rows, { period: days }, t), s = stats(r); return { ...s, minutes: Math.round(sum(r.map((x) => x.minutes))), win: share(s.won, s.calls), breach: share(s.serious, s.calls) }; };
+  const s = at(now), old = at(now - Number(days) * DAY), change = (k: "score" | "win" | "breach") => (old.calls && s.calls ? s[k] - old[k] : 0);
+  return { ...s, scoreChange: change("score"), winChange: change("win"), breachChange: change("breach") };
+}
+export type Compared = ReturnType<typeof compare>;
 /** Enough calls to be fair, and either a low average or serious breaches in at least a third of them. */
 export const atRisk = (s: Stats) => s.calls >= 3 && (s.score < 55 || s.serious / s.calls >= 1 / 3);
 

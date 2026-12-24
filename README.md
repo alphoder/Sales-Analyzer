@@ -2,7 +2,7 @@
 
 Upload a sales call and get two reports: how the caller did, scored against the manager's rules, and what the customer wants and how to convert them. Both save as one PDF. Every tag, score and mistake links to the moment in the recording.
 
-- **Three views:** sales caller, manager and admin
+- **Three views:** a sales caller sees their own work, a manager coaches their team and chases leads, and an admin compares floors and managers and runs the setup
 - **Find anything:** filters, sorting and CSV downloads on leads, people, re-approach, follow-ups, dead air, transfers and insights
 - **WhatsApp:** send automatically, or verify each message first. Each message shows its category and cost
 - **AI analysis button:** suggests what to do next for a team, a caller or one customer

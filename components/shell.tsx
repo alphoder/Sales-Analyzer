@@ -21,7 +21,8 @@ const STAFF: [string, NavLink[]][] = [
 const NAV: Record<Role, [string, NavLink[]][]> = {
   caller: [["MY WORK", [["/dashboard", "My Dashboard", ChartColumn], ["/", "My Calls", Mic], ["/leads", "My Leads", Users], ...FOLLOW, ["/loop", "Coaching Loop", Repeat], ["/new", "Add a Call", CirclePlus]]]],
   manager: STAFF,
-  admin: [...STAFF, ["SYSTEM", [["/system", "System Health", Server], ["/people", "Access & Mapping", UserCog], ["/recordings", "Recordings", AudioLines]]]],
+  // Admins run the company: they compare floors and managers and set things up. Coaching and chasing leads belong to managers.
+  admin: [["COMPANY", [["/dashboard", "Company Overview", ChartColumn], ["/team", "Managers & Callers", UsersRound], ["/", "All Calls", Mic], ["/leads", "All Leads", Users], ["/insights", "Customer Insights", Lightbulb]]], STAFF[2], ["SYSTEM", [["/system", "System Health", Server], ["/people", "Access & Mapping", UserCog], ["/recordings", "Recordings", AudioLines]]]],
 };
 const allowed = (role: Role, path: string) =>
   NAV[role].some(([, links]) => links.some(([href]) => href === path)) || path.startsWith("/calls/");
@@ -44,7 +45,7 @@ export async function api<T = unknown>(path: string, init?: RequestInit): Promis
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname(), router = useRouter();
-  const [viewer, setViewer] = useState("manager");
+  const [viewer, setViewer] = useState("");
   const [state, setState] = useState<State | null>(null);
   const [filters, setFilters] = useState<Filters>({});
   const [msg, setMsg] = useState("");
@@ -57,7 +58,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     await refresh();
   }, [refresh]);
 
-  useEffect(() => { refresh(); setTheme(localStorage.theme ?? "light"); setViewer(localStorage.viewer ?? "manager"); }, [refresh]);
+  useEffect(() => { refresh(); setTheme(localStorage.theme ?? "light"); setViewer(localStorage.viewer ?? ""); }, [refresh]);
   const working = state?.calls.some(busy);
   useEffect(() => { if (!working) return; const t = setInterval(refresh, 1500); return () => clearInterval(t); }, [working, refresh]);
   const pick = (t: string) => {
@@ -66,7 +67,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
   };
 
   const people = state?.people ?? [];
-  const me = people.find((p) => p.id === viewer) ?? people.find((p) => p.role === "manager");
+  // "Manager" opens someone with a team of their own. The head manager sees the whole company and stays in the list.
+  const first = (r: Role) => people.find((p) => p.role === r && (r !== "manager" || p.reportsTo)) ?? people.find((p) => p.role === r);
+  const me = people.find((p) => p.id === viewer) ?? first("manager");
   const role = me?.role ?? "manager";
   const view = (id?: string) => { if (!id) return toast("Nobody has this role yet. Add someone in People & Roles."); localStorage.viewer = id; setViewer(id); setFilters({}); router.push("/dashboard"); };
   // A caller sees their own calls and a team lead sees their team's. Every page reads from here, so the filter lives in one place.
@@ -104,7 +107,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <div className="top">
           {me && <div className="view">
             <div className="tabs" role="group" aria-label="View the app as">
-              {(Object.keys(ROLES) as Role[]).map((r) => <button key={r} aria-pressed={r === role} onClick={() => view(people.find((p) => p.role === r)?.id)}>{ROLES[r]}</button>)}
+              {(Object.keys(ROLES) as Role[]).map((r) => <button key={r} aria-pressed={r === role} onClick={() => view(first(r)?.id)}>{ROLES[r]}</button>)}
             </div>
             {people.filter((p) => p.role === role).length > 1 && <select className="in" aria-label="Person" value={me.id} onChange={(e) => view(e.target.value)}>{people.filter((p) => p.role === role).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>}
           </div>}

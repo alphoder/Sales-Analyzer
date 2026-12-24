@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { cleanCoaching, cleanIntel, settle, validPeople, validRubric } from "./clean.ts";
 import { DEFAULT_PEOPLE, DEFAULT_RUBRIC } from "./defaults.ts";
-import { csv, FILTERS, inPeriod, matching, speech, talkShare, team, timeline, verdict } from "./rows.ts";
+import { compare, csv, DAY, FILTERS, inPeriod, matching, speech, talkShare, team, timeline, verdict } from "./rows.ts";
 import { sampleRows } from "./samples.ts";
 import type { Intel, Turn } from "./types.ts";
 import { categorise, monthlyCost, priceOf } from "./waba.ts";
@@ -87,4 +87,11 @@ test("validPeople keeps names unique and never loses the last manager or admin",
   const bad = [DEFAULT_PEOPLE.filter((p) => p.role !== "admin"), DEFAULT_PEOPLE.filter((p) => p.role !== "manager"),
     [...DEFAULT_PEOPLE, { name: "rahul", role: "caller" }], [...DEFAULT_PEOPLE, { name: "Zoya", role: "owner" }], [...DEFAULT_PEOPLE, { name: " ", role: "caller" }]];
   for (const rows of bad) assert.throws(() => validPeople(rows));
+});
+
+test("compare sets one period against the one before it", () => {
+  const now = Date.parse("2026-12-24T12:00:00"), row = { ...sampleRows(DEFAULT_PEOPLE, now)[0], minutes: 2, serious: 0, stage: "Won" };
+  const c = compare([{ ...row, at: now - 6 * DAY, score: 80 }, { ...row, at: now - 7 * DAY, score: 60, serious: 1 }, { ...row, at: now - 14 * DAY, score: 0 }], "7", now);
+  assert.deepEqual([c.calls, c.minutes, c.score, c.scoreChange, c.win, c.winChange, c.breachChange], [1, 2, 80, 20, 100, 0, -100]);
+  assert.equal(compare([{ ...row, at: now }], "7", now).scoreChange, 0);
 });
