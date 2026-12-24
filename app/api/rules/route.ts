@@ -1,6 +1,6 @@
 import { decide, submit } from "@/lib/approvals";
 import { validRubric } from "@/lib/clean";
-import { UserError } from "@/lib/gemini";
+import { UserError } from "@/lib/ai";
 import { handler } from "@/lib/http";
 import { save, state } from "@/lib/store";
 

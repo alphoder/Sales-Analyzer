@@ -14,7 +14,7 @@ Needs Node 22.18 or newer and `ffmpeg`.
 
 ```bash
 npm install
-cp .env.example .env.local   # then add ADMIN_PASSWORD, GEMINI_API_KEY, and SPEAKCOACH_API_KEY for practice links
+cp .env.example .env.local   # then add ADMIN_PASSWORD, AI_API_KEY, and SPEAKCOACH_API_KEY for practice links
 npm run build
 npm start
 ```
@@ -28,7 +28,7 @@ Run `npm test` for the scoring checks. Set `TEST_DATABASE_URL` to an empty throw
 ## How it works
 
 - `lib/pipeline.ts`: transcript, analysis and customer-reply prompts
-- `lib/gemini.ts`: tries `gemini-4-hydrogen`, then `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite`
+- `lib/ai.ts`: calls the AI, moving to a backup model when one is busy. `lib/models.ts` lists them
 - `lib/clean.ts`: totals the scores in code, sets the lead category from the lead score, and drops anything that does not point at a real line
 - `lib/rows.ts`: filters, team hierarchy, statistics and CSV
 - `lib/speakcoach.ts`: finds practice scenarios. It sends a few general search words for the scoring rule, never call or customer details
@@ -40,8 +40,8 @@ Run `npm test` for the scoring checks. Set `TEST_DATABASE_URL` to an empty throw
 
 ## Before real customer calls
 
-This is a demo. Sign-in is a name and password only, with no second step, WhatsApp is simulated, the six demo customers are invented, and audio goes to Google Gemini. 
+This is a demo. Sign-in is a name and password only, with no second step, WhatsApp is simulated, the six demo customers are invented, and audio goes to an outside AI service. 
 
 ## On Vercel
 
-The demo calls and all pages work. Set `DATABASE_URL` to a Postgres address to keep changes. Without it they are temporary, because Vercel has no permanent disk. New recordings work there too, up to 4 MB each (about 8 minutes of MP3 at 64 kbps), but dead air is not measured because Vercel has no `ffmpeg`. Set `GEMINI_API_KEY` and `SPEAKCOACH_API_KEY` in the project settings for the AI button, WhatsApp replies and practice links. Set `ADMIN_PASSWORD` too, or nobody can sign in.
+The demo calls and all pages work. Set `DATABASE_URL` to a Postgres address to keep changes. Without it they are temporary, because Vercel has no permanent disk. New recordings work there too, up to 4 MB each (about 8 minutes of MP3 at 64 kbps), but dead air is not measured because Vercel has no `ffmpeg`. Set `AI_API_KEY` and `SPEAKCOACH_API_KEY` in the project settings for the AI button, WhatsApp replies and practice links. Set `ADMIN_PASSWORD` too, or nobody can sign in.

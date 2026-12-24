@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { UserError } from "@/lib/gemini";
+import { UserError } from "@/lib/ai";
 import { handler } from "@/lib/http";
 import { canSee } from "@/lib/rows";
 import { audioFile, findCall, state } from "@/lib/store";

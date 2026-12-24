@@ -1,5 +1,5 @@
 import { after } from "next/server";
-import { UserError } from "@/lib/gemini";
+import { UserError } from "@/lib/ai";
 import { handler } from "@/lib/http";
 import { processCall } from "@/lib/pipeline";
 import { canSee } from "@/lib/rows";
@@ -22,7 +22,7 @@ export const POST = handler(async (req, _ctx, { me }) => {
   const call: Call = {
     id: crypto.randomUUID(), file: (q.get("file") || "recording").slice(0, 80), mime: /^(audio|video)\/[\w.+-]+$/.test(type) ? type : "application/octet-stream",
     caller, created: Date.now(), calledAt, status: "queued", error: null,
-    seconds: Math.max(0, Number(q.get("seconds")) || 0), language: "", transcribedBy: "", turns: [], silences: null, analysis: null, previousScore: null, lead: null,
+    seconds: Math.max(0, Number(q.get("seconds")) || 0), language: "", turns: [], silences: null, analysis: null, previousScore: null, lead: null,
     stage: "New", chat: [], draft: "", draftOptions: [], alert: null, optedOut: false,
   };
   await saveAudio(call.id, bytes);

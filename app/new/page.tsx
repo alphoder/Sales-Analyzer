@@ -38,7 +38,7 @@ export default function New() {
         </label>
         {me.role !== "caller" && <label className="field">Who made the call?<select className="in" name="caller" required defaultValue=""><option value="" disabled>Choose a caller</option>{people.filter((p) => p.role === "caller" && canSee(me, people, p.name)).map((p) => <option key={p.id}>{p.name}</option>)}</select></label>}
         <label className="field">When was the call?<input className="in" type="date" name="date" required defaultValue={iso(Date.now())} max={iso(Date.now())} /></label>
-        <p className="small mute">The audio is sent to Google Gemini for analysis. Use demo calls only, not real customers.</p>
+        <p className="small mute">The audio is sent to an outside AI service for analysis. Use demo calls only, not real customers.</p>
         <div><button className="btn primary" disabled={sending}>{sending ? "Uploading…" : "Analyse call"}</button></div>
       </form>
     </>

@@ -6,7 +6,7 @@ import demo from "../demo/calls.json";
 import { moveDates, openers } from "./agent";
 import { dropAudio, getAudio, interrupted, open, putAudio, write, type Session } from "./db";
 import { DEFAULT_FACTS, DEFAULT_PEOPLE, DEFAULT_RUBRIC, OLD_FACTS } from "./defaults";
-import { UserError } from "./gemini";
+import { UserError } from "./ai";
 import { DAY, iso } from "./rows";
 import type { Analysis, Call, State } from "./types";
 
@@ -33,6 +33,9 @@ function upgrade(s: State) {
     // Demo calls saved before the company name was corrected.
     const was = isDemo(c.id) && JSON.stringify(c);
     if (was && OLD_NAME.test(was)) Object.assign(c, JSON.parse(was.replace(new RegExp(OLD_NAME, "g"), "SMC Insurance")), { turns: DEMOS.find((d) => d.id === c.id)!.turns });
+    // Earlier versions also saved which AI model was used.
+    delete (c as { transcribedBy?: string }).transcribedBy;
+    if (c.analysis) delete (c.analysis as { model?: string }).model;
     c.calledAt ??= c.created;
     c.silences ??= null;
     c.draftOptions ??= [];

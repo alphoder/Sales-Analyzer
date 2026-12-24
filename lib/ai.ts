@@ -17,9 +17,9 @@ export const str: Schema = { type: "STRING" };
 export const int: Schema = { type: "INTEGER" };
 
 /** Tries each model in order. A model that fails is skipped for 5 minutes, so an overloaded one does not slow every call. `chat` gives up sooner, because a customer is waiting. */
-export async function gemini<T>(parts: unknown[], schema: Schema, thinkingLevel: "low" | "medium" | "high" = "low", chat = false): Promise<T & { model: string }> {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new UserError("No Gemini key. Add GEMINI_API_KEY to the server's settings.", 500);
+export async function askAI<T>(parts: unknown[], schema: Schema, thinkingLevel: "low" | "medium" | "high" = "low", chat = false): Promise<T> {
+  const key = process.env.AI_API_KEY ?? process.env.GEMINI_API_KEY; // the second name is the one already set on the server
+  if (!key) throw new UserError("The AI is not set up. Add AI_API_KEY to the server's settings.", 500);
   const body = JSON.stringify({
     contents: [{ parts }],
     generationConfig: { responseMimeType: "application/json", responseSchema: schema, thinkingConfig: { thinkingLevel } },
@@ -35,7 +35,7 @@ export async function gemini<T>(parts: unknown[], schema: Schema, thinkingLevel:
         method: "POST", body, headers: { "x-goog-api-key": key, "Content-Type": "application/json" }, signal: AbortSignal.timeout(chat ? 12_000 : 45_000),
       });
       const data = await res.json();
-      if (res.status === 401 || res.status === 403) throw new UserError(`Gemini refused the key: ${data.error?.message}`, 502);
+      if (res.status === 401 || res.status === 403) { console.error(`AI key refused: ${data.error?.message}`); throw new UserError("The AI service refused the key. Check AI_API_KEY in the server's settings.", 502); }
       if (!res.ok) throw new Error(`${res.status} ${data.error?.message}`);
       const cand = data.candidates?.[0];
       if (cand?.finishReason !== "STOP") throw new Error(`stopped early (${cand?.finishReason ?? "no answer"})`);
@@ -43,7 +43,7 @@ export async function gemini<T>(parts: unknown[], schema: Schema, thinkingLevel:
       const missing = schema.required?.filter((k) => !(k in out));
       if (missing?.length) throw new Error(`left out ${missing}`);
       cool.delete(model);
-      return { ...out, model };
+      return out;
     } catch (e) {
       if (e instanceof UserError) throw e;
       error = e instanceof Error ? e.message : String(e);
@@ -51,5 +51,5 @@ export async function gemini<T>(parts: unknown[], schema: Schema, thinkingLevel:
       console.error(`${model} failed: ${error.slice(0, 200)}`);
     }
   }
-  throw new UserError(`The AI service is busy. Try again in a minute. (${error.slice(0, 120)})`, 502);
+  throw new UserError("The AI service is busy. Try again in a minute.", 502);
 }

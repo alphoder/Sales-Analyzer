@@ -9,7 +9,6 @@
   "error": null,
   "seconds": 240.001451,
   "language": "Hindi + English",
-  "transcribedBy": "gemini-4-hydrogen",
   "turns": [
    {
     "speaker": "caller",
@@ -496,7 +495,6 @@
    "is_customer": false,
    "next_action": "Send requested plan details via WhatsApp today and call back tomorrow after 6 PM as requested.",
    "whatsapp": "नमस्ते सुनीता जी, मैं राहुल, SMC Insurance से। आपकी family के लिए 10 लाख का cover और लखनऊ में 40+ cashless हॉस्पिटल्स की जानकारी भेज रहा हूँ। शुगर के लिए 2 साल का वेटिंग पीरियड है। क्या आप और आपके हसबैंड ने इसे देख लिया?",
-   "model": "gemini-3.1-flash-lite",
    "strengths": [
     "You performed a thorough discovery, accurately collecting family ages and current coverage details.",
     "You successfully explained the monthly payment options, which helped resolve the initial price objection.",
@@ -751,7 +749,6 @@
   "error": null,
   "seconds": 123.010958,
   "language": "Hindi + English",
-  "transcribedBy": "gemini-3.5-flash-lite",
   "turns": [
    {
     "speaker": "caller",
@@ -1129,7 +1126,6 @@
    "is_customer": false,
    "next_action": "Send the claim and waiting period details on WhatsApp today and call Rajesh Verma on December 25 at 7:00 PM as scheduled.",
    "whatsapp": "नमस्ते राजेश जी, मैं मीरा लिख रही हूं SMC Insurance से। पत्नी का बीपी फॉर्म में डिक्लेअर करने पर 2 साल के वेटिंग पीरियड के बाद कवर मिलता है और हर क्लेम पॉलिसी की टर्म्स के हिसाब से देखा जाता है। परसों शाम 7 बजे बात करते हैं, कोई सवाल हो तो बताइए?",
-   "model": "gemini-4-hydrogen",
    "strengths": [
     "You stayed completely honest under pressure at [01:24] by refusing to guarantee claims and explaining that every claim follows policy terms.",
     "You handled the customer's past claim trauma empathetically at [00:32] and [00:40] by clearly explaining the BP declaration rule and 2-year waiting period upfront.",
@@ -1333,7 +1329,6 @@
   "error": null,
   "seconds": 123.570958,
   "language": "Hindi + English",
-  "transcribedBy": "gemini-4-hydrogen",
   "turns": [
    {
     "speaker": "caller",
@@ -1696,7 +1691,6 @@
    "is_customer": false,
    "next_action": "Send WhatsApp details now and call Vikas tomorrow at 11:00 AM to fill out the form.",
    "whatsapp": "नमस्ते विकास जी, मैं प्रिया SMC Insurance से। accidents पहले दिन से cover होते हैं और गोमती नगर में cashless hospitals भी उपलब्ध हैं। क्या कल सुबह 11:00 बजे form भरने के लिए बात कर सकते हैं?",
-   "model": "gemini-3.5-flash-lite",
    "strengths": [
     "Thoroughly understood the customer's family and health needs before pitching.",
     "Accurately explained the coverage amount, premium options, and waiting periods.",
@@ -1855,7 +1849,6 @@
   "error": null,
   "seconds": 68.210958,
   "language": "Hindi + English",
-  "transcribedBy": "gemini-3.1-flash-lite",
   "turns": [
    {
     "speaker": "caller",
@@ -2205,7 +2198,6 @@
    "is_customer": false,
    "next_action": "Send the accurate waiting period and hospital list details on WhatsApp immediately and correct previous wrong statements.",
    "whatsapp": "नमस्ते फराह जी, मैं रोहन हूँ। पिछली कॉल पर गलत जानकारी देने के लिए माफ़ी चाहता हूँ। फैमिली हेल्थ Plus में थायराइड जैसी पुरानी बीमारी 2 साल के वेटिंग पीरियड के बाद कवर होती है। लखनऊ में हमारे 40+ कैशलेस अस्पताल हैं। क्या मैं आपको नेटवर्क अस्पतालों की लिस्ट भेज दूँ?",
-   "model": "gemini-4-hydrogen and gemini-3.5-flash-lite",
    "strengths": [
     "At [00:00], you greeted Farah Khan ji by name and clearly stated your name and company.",
     "At [00:09], you stated the correct product name, Family Health Plus, along with the Rs 10 lakh cover and Rs 28,000 base annual figure.",
@@ -2446,7 +2438,6 @@
   "error": null,
   "seconds": 95.810958,
   "language": "Hindi + English",
-  "transcribedBy": "gemini-3.5-flash-lite",
   "turns": [
    {
     "speaker": "caller",
@@ -2796,7 +2787,6 @@
    "is_customer": true,
    "next_action": "Send the parents' plan details on WhatsApp today and follow up later in the week after she discusses with her brother.",
    "whatsapp": "नमस्ते मीना जी, मैं इशिता हूँ SMC Insurance से। आपके parents के लिए 5 लाख तक का अलग plan है जिसमें 75 साल की उम्र तक कवर मिल सकता है। क्या इसके बारे में कोई और सवाल है?",
-   "model": "gemini-3.1-flash-lite and gemini-3.5-flash-lite",
    "strengths": [
     "Professional and polite opening.",
     "Proactive cross-selling by asking about uncovered family members.",
@@ -3040,7 +3030,6 @@
   "error": null,
   "seconds": 42.490958,
   "language": "Hindi + English",
-  "transcribedBy": "gemini-3.5-flash-lite",
   "turns": [
    {
     "speaker": "caller",
@@ -3289,7 +3278,6 @@
    "is_customer": false,
    "next_action": "Send one short WhatsApp message today highlighting the Rs 10 lakh Family Health Plus cover compared to his Rs 3 lakh corporate cover, and do not call him.",
    "whatsapp": "नमस्ते अनिल जी, मैं अर्जुन SMC Insurance से। आपका 3 लाख कंपनी कवर तीन लोगों में कम पड़ सकता है। फैमिली हेल्थ प्लस में पूरे परिवार को 10 लाख कवर मिलता है। कोई जल्दी नहीं—क्या आगे जानना चाहेंगे?",
-   "model": "gemini-4-hydrogen",
    "strengths": [
     "Kept your introduction polite and brief when Anil Tiwari mentioned he was busy at the office at [00:05].",
     "Clarified at [00:18] whether the existing 3 lakh corporate cover was shared across all three family members.",

@@ -1,5 +1,5 @@
 import { whoIs } from "./auth";
-import { UserError } from "./gemini";
+import { UserError } from "./ai";
 import { state, withState } from "./store";
 import type { Person } from "./types";
 

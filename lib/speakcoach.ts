@@ -1,4 +1,4 @@
-import { UserError } from "./gemini.ts";
+import { UserError } from "./ai.ts";
 
 export type Scenario = { id: string; title: string; url: string };
 

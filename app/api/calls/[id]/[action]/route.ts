@@ -1,6 +1,6 @@
 import { after } from "next/server";
 import { BOOKED, openers } from "@/lib/agent";
-import { UserError } from "@/lib/gemini";
+import { UserError } from "@/lib/ai";
 import { handler } from "@/lib/http";
 import { customerReply, processCall, sendMessage } from "@/lib/pipeline";
 import { canSee } from "@/lib/rows";

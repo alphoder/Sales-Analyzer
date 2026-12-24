@@ -1,4 +1,4 @@
-import { UserError } from "@/lib/gemini";
+import { UserError } from "@/lib/ai";
 import { handler } from "@/lib/http";
 import { findPractice } from "@/lib/speakcoach";
 import { state } from "@/lib/store";

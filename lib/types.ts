@@ -28,12 +28,12 @@ export type Coaching = {
   call_marks: Mark[]; story: string; turning: { line: number; what: string } | null; next_time: { line: number; action: string; why: string }[]; keep: string; drill: { title: string; text: string };
   score: number; strengths: string[]; criteria: (Rule & { score: number; comment: string })[]; mistakes: Mistake[];
 };
-export type Analysis = Intel & Coaching & { version: number; model: string };
+export type Analysis = Intel & Coaching & { version: number };
 
 export type Call = {
   id: string; file: string; mime: string; caller: string; created: number; calledAt: number; error: string | null;
   status: "queued" | "transcribing" | "analysing" | "done" | "error" | "not_connected";
-  seconds: number; language: string; transcribedBy: string; turns: Turn[]; silences: { start: number; seconds: number }[] | null;
+  seconds: number; language: string; turns: Turn[]; silences: { start: number; seconds: number }[] | null;
   analysis: Analysis | null; previousScore: number | null; lead: Lead | null;
   stage: string; chat: { from: "caller" | "customer"; text: string; at: number; auto?: boolean; options?: string[]; read?: Read }[]; draft: string; draftOptions: string[]; alert: string | null; optedOut: boolean;
   policy?: { plan: string; cover: string; members: number; renews: string }; // set for people who already bought
