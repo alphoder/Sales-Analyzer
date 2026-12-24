@@ -33,6 +33,9 @@ export function settle(a: Pick<Coaching, "mistakes"> & Pick<Intel, "asks" | "obj
   for (const o of a.objections) if (missed(o.line)) o.handled = "poorly";
 }
 
+/** The model sometimes adds its own notes after a short value. Keep the value. */
+const short = (t: string) => (t.length > 80 ? t.split(/[(;]/)[0].trim().slice(0, 80) : t);
+
 /** Objections and buying signals must point at something the customer said, and dates must be real dates. */
 export function cleanIntel(raw: Omit<Intel, "lead_score">, turns: Turn[]): Intel {
   const said = (x: { line: number }) => turns[x.line]?.speaker === "customer";
@@ -44,7 +47,7 @@ export function cleanIntel(raw: Omit<Intel, "lead_score">, turns: Turn[]): Intel
   const lead_score = factors.reduce((n, f) => n + f.score, 0);
   const category = no ? "not_interested" : lead_score >= HOT_FROM ? "hot" : lead_score >= WARM_FROM ? "warm" : "cold";
   return {
-    ...raw, factors, person_marks: marks(raw.person_marks, PERSON_TAGS, turns, "customer"), asks: raw.asks.filter(said), competitor: /^(not mentioned|none|n\/a)?\.?$/i.test(raw.competitor.trim()) ? "" : raw.competitor, lead_score, lead: { ...raw.lead, category }, plan: no ? [] : raw.plan.slice(0, 4), to_hot: no || category === "hot" ? "" : raw.to_hot,
+    ...raw, customer: { ...raw.customer, existing_cover: short(raw.customer.existing_cover) }, factors, person_marks: marks(raw.person_marks, PERSON_TAGS, turns, "customer"), asks: raw.asks.filter(said), competitor: /^(not mentioned|none|n\/a)?\.?$/i.test(raw.competitor.trim()) ? "" : raw.competitor, lead_score, lead: { ...raw.lead, category }, plan: no ? [] : raw.plan.slice(0, 4), to_hot: no || category === "hot" ? "" : raw.to_hot,
     objections: raw.objections.filter(said), signals: raw.signals.filter(said),
     followups: raw.followups.filter((f) => turns[f.line]).map((f) => ({ ...f, done: false, due_date: /^\d{4}-\d{2}-\d{2}$/.test(f.due_date) && !Number.isNaN(Date.parse(f.due_date)) ? f.due_date : "" })),
     whatsapp: no ? "" : raw.whatsapp,

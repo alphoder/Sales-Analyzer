@@ -9,11 +9,11 @@ import { FilterBar, useFiltered } from "../table";
 export function ManagerDashboard() {
   const { rubric, calls, filters } = useStore(), { rows, base } = useFiltered(), s = stats(rows, base), time = timeline(rows, filters, Date.now());
   const callers = Object.entries(Object.groupBy(rows, (r) => r.caller)).map(([n, r]) => [n, stats(r!).score] as [string, number]);
-  const names = Object.fromEntries(rubric.map((r) => [r.id, r.name])), samples = rows.filter((r) => !r.id).length;
+  const names = Object.fromEntries(rubric.map((r) => [r.id, r.name]));
   const serious = calls.filter((c) => c.status === "done" && c.analysis).flatMap((c) => c.analysis!.mistakes.filter((m) => m.severity === "critical").map((m) => ({ c, m })));
   return (
     <>
-      <Head title="Team overview" sub={`How the team is doing, and where to coach.${samples ? ` Includes ${samples} invented sample calls.` : ""}`} />
+      <Head title="Team overview" sub="How the team is doing, and where to coach." />
       <AiNext />
       <FilterBar />
       <div className="grid four" style={{ marginBottom: 20 }}>{[["Calls analysed", s.calls], ["Average call score", s.score], ["Hot leads", s.hot], ["Policies won", s.won]].map(([k, v]) => <div key={k} className="card kpi"><b>{v}</b><span className="mute">{k}</span></div>)}</div>

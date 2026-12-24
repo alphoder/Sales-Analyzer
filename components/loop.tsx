@@ -33,14 +33,14 @@ export function Loop() {
         {me.role !== "caller" && <select className="in" aria-label="Caller" style={{ width: "auto", borderRadius: 99 }} value={picked} onChange={(e) => setPicked(e.target.value)}>{names.map((n) => <option key={n}>{n}</option>)}</select>}</Head>
       <div className="grid" style={{ marginBottom: 20 }}>
         <Card icon={Dumbbell} when="1. Before the call" title="Pre-call trainer"><p><b>Practise: {rule.name}</b></p><p>{practise}</p><Practice rule={rule.id} /></Card>
-        <Card icon={Headphones} when="2. During the call" title="Live call helper">{next && help ? <><p><b>Next: {next.customer}</b>{!next.id && <span className="small mute"> Sample</span>}</p>{help.map(([k, x]) => <div key={k}><span className="small mute">{k}</span><p>{x}</p></div>)}<div><button className="btn sm" onClick={() => copy([`Call with ${next.customer}`, ...help.map(([k, x]) => `${k}: ${x}`)].join("\n"))}><ClipboardCopy size={13} />Copy for the live helper</button></div></> : <p className="mute">Nobody is waiting for a call.</p>}</Card>
-        <Card icon={Microscope} when="3. After the call" title="Post-call analysis">{last ? <><p><b>Last call: {nameOf(last)}, {last.analysis!.score} of 100</b></p><p>{last.analysis!.next_time[0]?.action ?? last.analysis!.mistakes[0]?.problem ?? "No mistakes found."}</p><div><Link className="btn sm" href={`/calls/${last.id}`}>Open the report</Link></div></> : <><p><b>{rows.length} sample calls, average {stats(rows).score}</b></p><p className="mute">Upload a real call to get a full report.</p></>}</Card>
+        <Card icon={Headphones} when="2. During the call" title="Live call helper">{next && help ? <><p><b>Next: {next.customer}</b></p>{help.map(([k, x]) => <div key={k}><span className="small mute">{k}</span><p>{x}</p></div>)}<div><button className="btn sm" onClick={() => copy([`Call with ${next.customer}`, ...help.map(([k, x]) => `${k}: ${x}`)].join("\n"))}><ClipboardCopy size={13} />Copy for the live helper</button></div></> : <p className="mute">Nobody is waiting for a call.</p>}</Card>
+        <Card icon={Microscope} when="3. After the call" title="Post-call analysis">{last ? <><p><b>Last call: {nameOf(last)}, {last.analysis!.score} of 100</b></p><p>{last.analysis!.next_time[0]?.action ?? last.analysis!.mistakes[0]?.problem ?? "No mistakes found."}</p><div><Link className="btn sm" href={`/calls/${last.id}`}>Open the report</Link></div></> : <><p className="mute">Upload a real call to get a full report.</p></>}</Card>
       </div>
       <div className="card"><div className="row"><TrendingUp size={18} /><h2>Is it working?</h2></div>
         <div className="scroll"><table style={{ marginTop: 8 }}><thead><tr><th>{picked}</th><th className="num">Earlier {older.length} calls</th><th className="num">Latest {newer.length} calls</th></tr></thead><tbody>
           <tr><td>Average score</td><td className="num">{older.length ? stats(older).score : "–"}</td><td className="num"><b>{stats(newer).score}</b></td></tr>
           <tr><td>Calls that broke “{rule.name}”</td><td className="num">{older.length ? `${broke(older)}%` : "–"}</td><td className="num"><b>{broke(newer)}%</b></td></tr></tbody></table></div>
-        <p className="small mute" style={{ marginTop: 12 }}>{rows.some((r) => !r.id) && "These figures include invented sample calls. "}The live call helper is not connected yet, so copy its brief across.</p></div>
+        <p className="small mute" style={{ marginTop: 12 }}>The live call helper is not connected yet, so copy its brief across.</p></div>
     </>
   );
 }

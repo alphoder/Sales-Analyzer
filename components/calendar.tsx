@@ -11,7 +11,7 @@ export const tasks = (rows: Row[]): Task[] => rows.flatMap((r) => (["Won", "Lost
 
 export function Done({ t }: { t: Task }) {
   const { post, toast } = useStore();
-  return <label className="row" style={{ flexWrap: "nowrap" }}><input type="checkbox" checked={!!t.done} disabled={!t.r.id} title={t.r.id ? "Mark as done" : "Sample rows cannot be changed"} onChange={(e) => post(`/api/calls/${t.r.id}/followup`, { index: t.index, done: e.target.checked }).catch((x) => toast(x.message))} />{t.task}</label>;
+  return <label className="row" style={{ flexWrap: "nowrap" }}><input type="checkbox" checked={!!t.done} title="Mark as done" onChange={(e) => post(`/api/calls/${t.r.id}/followup`, { index: t.index, done: e.target.checked }).catch((x) => toast(x.message))} />{t.task}</label>;
 }
 
 export function Calendar({ rows }: { rows: Row[] }) {

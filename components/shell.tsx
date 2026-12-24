@@ -1,10 +1,9 @@
 "use client";
-import { ArrowLeftRight, AudioLines, Bell, BookOpen, CalendarCheck, CalendarDays, ChartColumn, CirclePlus, Flame, Lightbulb, ListChecks, MessageCircle, Mic, Monitor, Moon, Phone, PhoneForwarded, Repeat, Server, Sun, UserCog, Users, UsersRound, VolumeX, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, AudioLines, Bell, BookOpen, CalendarCheck, CalendarDays, ChartColumn, ClipboardCheck, CirclePlus, Flame, Lightbulb, ListChecks, MessageCircle, Mic, Monitor, Moon, Phone, PhoneForwarded, Repeat, Server, Sun, UserCog, Users, UsersRound, VolumeX, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, Fragment, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, Fragment, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { nameOf, team, toRow, type Filters, type Row } from "@/lib/rows";
-import { sampleRows } from "@/lib/samples";
 import { CALL_TAGS, GOOD_TAGS, LEADS, ROLES, type Call, type LeadKind, type Person, type Role, type State } from "@/lib/types";
 import { serviceSentThisMonth } from "@/lib/waba";
 
@@ -22,7 +21,7 @@ const NAV: Record<Role, [string, NavLink[]][]> = {
   caller: [["MY WORK", [["/dashboard", "My Dashboard", ChartColumn], ["/", "My Calls", Mic], ["/leads", "My Leads", Users], ...FOLLOW, ["/loop", "Coaching Loop", Repeat], ["/new", "Add a Call", CirclePlus]]]],
   manager: STAFF,
   // Admins run the company: they compare floors and managers and set things up. Coaching and chasing leads belong to managers.
-  admin: [["COMPANY", [["/dashboard", "Company Overview", ChartColumn], ["/team", "Managers & Callers", UsersRound], ["/", "All Calls", Mic], ["/leads", "All Leads", Users], ["/insights", "Customer Insights", Lightbulb]]], STAFF[2], ["SYSTEM", [["/system", "System Health", Server], ["/people", "Access & Mapping", UserCog], ["/recordings", "Recordings", AudioLines]]]],
+  admin: [["COMPANY", [["/dashboard", "Company Overview", ChartColumn], ["/team", "Managers & Callers", UsersRound], ["/", "All Calls", Mic], ["/leads", "All Leads", Users], ["/insights", "Customer Insights", Lightbulb]]], STAFF[2], ["SYSTEM", [["/approvals", "Approvals", ClipboardCheck], ["/system", "System Health", Server], ["/people", "Access & Mapping", UserCog], ["/recordings", "Recordings", AudioLines]]]],
 };
 const allowed = (role: Role, path: string) =>
   NAV[role].some(([, links]) => links.some(([href]) => href === path)) || path.startsWith("/calls/");
@@ -77,8 +76,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const mine = (caller: string) => (role === "caller" ? caller === me?.name : role === "admin" || !me?.reportsTo || under.has(caller));
   const calls = state?.calls.filter((c) => mine(c.caller)) ?? [];
   const done = calls.filter((c) => c.status === "done" && c.lead && c.analysis);
-  const samples = useMemo(() => (state ? sampleRows(state.people, new Date().setHours(18, 0, 0, 0)) : []), [state?.people]); // eslint-disable-line react-hooks/exhaustive-deps
-  const rows: Row[] = [...done.map((c) => toRow(c, people)), ...samples.filter((s) => mine(s.caller))];
+  const rows: Row[] = done.map((c) => toRow(c, people));
+  const waiting = state?.changes?.filter((c) => c.status === "waiting").length ?? 0;
   const alerts = done.filter((c) => c.alert);
   const hot = rows.filter((r) => r.lead === "hot").length;
 
@@ -90,7 +89,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           {NAV[role].map(([title, links]) => [
             <h2 key={title}>{title}</h2>,
             ...links.map(([href, label, Icon]) => (
-              <Link key={href} href={href} aria-current={path === href || (href === "/" && path.startsWith("/calls")) ? "page" : undefined}><Icon size={16} />{label}</Link>
+              <Link key={href} href={href} aria-current={path === href || (href === "/" && path.startsWith("/calls")) ? "page" : undefined}><Icon size={16} />{label}{href === "/approvals" && waiting > 0 && <span className="count" aria-label={`${waiting} waiting`}>{waiting}</span>}</Link>
             )),
           ])}
         </nav>
@@ -137,7 +136,7 @@ export function LeadTable({ rows }: { rows: Row[] }) {
       <thead><tr><th>Customer</th><th>Caller</th><th>Lead</th><th>Stage</th><th className="num">Score</th></tr></thead>
       <tbody>{rows.map((r) => (
         <tr key={r.key}>
-          <td>{r.id ? <Link href={`/calls/${r.id}`}>{r.customer}</Link> : <>{r.customer} <span className="small mute">Sample</span></>}</td>
+          <td><Link href={`/calls/${r.id}`}>{r.customer}</Link></td>
           <td>{r.caller}</td><td><LeadTag lead={r.lead} /></td><td>{r.stage}</td><td className="num">{r.score}</td>
         </tr>))}
       </tbody>

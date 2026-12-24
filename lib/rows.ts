@@ -2,7 +2,7 @@ import { AGES, CALL_TAGS, PASS_MARK, PERSON_TAGS, RULE_PASS, FLOORS, LEADS, MOOD
 
 /** One analysed call, flattened so every page filters, sorts and counts the same thing. */
 export type Row = {
-  key: string; id?: string; customer: string; caller: string; floor: string; at: number; minutes: number; dials: number;
+  key: string; id: string; customer: string; caller: string; floor: string; at: number; minutes: number; dials: number;
   lead: LeadKind; leadScore: number; score: number; grade: string; stage: string; remark: string; profession: string; age: string; city: string; language: string;
   when: When; whenWhy: string; opening: string; followups: FollowUp[]; objections: Objection[]; mood: Mood; weak: string[]; serious: number;
   silences: { start: number; seconds: number }[] | null; dead: number; talk: number; transfer: string; competitor: string; tags: string[]; callTags: string[];

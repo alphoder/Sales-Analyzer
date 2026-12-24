@@ -32,7 +32,7 @@ export function DataTable<T>({ rows, cols, id, sort, file, empty = "Nothing matc
 }
 
 export const day = (at: number) => new Date(at).toLocaleDateString([], { day: "numeric", month: "short" });
-export const Customer = ({ r }: { r: Row }) => (r.id ? <Link href={`/calls/${r.id}`}>{r.customer}</Link> : <>{r.customer} <span className="small mute">Sample</span></>);
+export const Customer = ({ r }: { r: Row }) => <Link href={`/calls/${r.id}`}>{r.customer}</Link>;
 export const COL = {
   customer: { head: "Customer", val: (r: Row) => r.customer, cell: (r: Row) => <Customer r={r} /> }, caller: { head: "Caller", val: (r: Row) => r.caller },
   date: { head: "Date", val: (r: Row) => iso(r.at), cell: (r: Row) => <span style={{ whiteSpace: "nowrap" }}>{day(r.at)}</span> }, minutes: { head: "Minutes", val: (r: Row) => Math.round(r.minutes * 10) / 10, num: true },

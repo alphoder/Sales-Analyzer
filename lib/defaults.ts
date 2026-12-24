@@ -60,7 +60,8 @@ export const DEFAULT_RUBRIC: Rule[] = [
   { id: "next_step", name: "Clear next step", max: 10, critical: false, description: "Agrees a specific callback time and exactly what will be sent." },
 ];
 
-export const DEFAULT_FACTS = `Family Health Plus (demo product)
+/** The facts before existing customers were added. Anyone who never edited them gets the longer list. */
+export const OLD_FACTS = `Family Health Plus (demo product)
 - Cover: Rs 10 lakh for the whole family, shared.
 - Premium: about Rs 28,000 a year or Rs 2,400 a month for a family of four; final price after medical details.
 - Pre-existing conditions such as diabetes: covered after a 2-year waiting period, and must be declared.
@@ -68,3 +69,11 @@ export const DEFAULT_FACTS = `Family Health Plus (demo product)
 - Hospitals: 40+ cashless network hospitals in Lucknow, including Gomti Nagar.
 - Claims are assessed under the policy terms. No claim is ever guaranteed.
 - There is no today-only offer.`;
+export const DEFAULT_FACTS = `${OLD_FACTS}
+
+For existing customers (demo)
+- Top-up cover: adds Rs 10 lakh above the current plan. The team confirms the price.
+- Cover for parents: a separate Rs 5 lakh plan for parents up to age 75. Health conditions must be declared. The team confirms the price.
+- Adding a family member: a newborn or a new spouse can be added at any time, others at renewal.
+- To claim at a network hospital: show the health card at the insurance desk. At other hospitals: pay, then send the bills and discharge summary.
+- Renewing on time keeps the waiting period already completed.`;

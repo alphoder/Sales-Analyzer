@@ -10,7 +10,7 @@ export function Leads({ lead, caller }: { lead?: string; caller?: string }) {
   const find = q.trim().toLowerCase(), own = me.role === "caller";
   return (
     <>
-      <Head title={own ? "My leads" : "Leads"} sub="Filter by anything the AI found in the call. Click a column to sort. Rows marked Sample are invented." />
+      <Head title={own ? "My leads" : "Leads"} sub="Filter by anything the AI found in the call. Click a column to sort." />
       <FilterBar />
       <div className="card"><input className="in" type="search" style={{ marginBottom: 14 }} aria-label="Find a customer or caller" placeholder="Find a customer or caller" value={q} onChange={(e) => setQ(e.target.value)} />
         <DataTable file="leads" id={(r) => r.key} sort={[own ? 1 : 2, -1]} rows={rows.filter((r) => `${r.customer} ${r.caller} ${r.city}`.toLowerCase().includes(find))}

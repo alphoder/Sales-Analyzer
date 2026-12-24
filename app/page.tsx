@@ -30,7 +30,7 @@ export default function Calls() {
   const [q, setQ] = useState("");
   const query = q.trim().toLowerCase();
   const inCall = new Set(calls.filter((c) => c.turns.some((t) => t.text.toLowerCase().includes(query))).map((c) => c.id));
-  const found = rows.filter((r) => `${r.customer} ${r.caller} ${r.stage} ${LEADS[r.lead]}`.toLowerCase().includes(query) || (r.id && inCall.has(r.id)));
+  const found = rows.filter((r) => `${r.customer} ${r.caller} ${r.stage} ${LEADS[r.lead]}`.toLowerCase().includes(query) || inCall.has(r.id));
   return (
     <>
       <Head title={own ? "My calls" : "Calls"} sub="See which leads to chase and how each call could go better.">

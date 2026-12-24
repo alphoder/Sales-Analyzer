@@ -8,7 +8,7 @@ const url = process.env.TEST_DATABASE_URL;
 test("two servers share one database without undoing each other", { skip: !url }, async () => {
   process.env.DATABASE_URL = url;
   const call = (id: string, created: number) => ({ id, created, stage: "New", draft: "a", status: "done" }) as Call;
-  const seed = () => ({ calls: [call("x", 1), call("y", 2)], rubric: [], facts: "f", people: [], autoSend: false }) as State, get = () => open(seed, () => {});
+  const seed = () => ({ calls: [call("x", 1), call("y", 2)], rubric: [], facts: "f", people: [] }) as State, get = () => open(seed, () => {});
   const [a, b] = await Promise.all([get(), get()]); // both find it empty
   assert.deepEqual([a.state.calls.map((c) => c.id), b.state.calls.length], [["y", "x"], 2]);
   a.state.calls[1].stage = "Won"; b.state.calls[1].draft = "b"; b.state.facts = "it's \"new\" हिन्दी";

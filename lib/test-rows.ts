@@ -1,7 +1,7 @@
 import { DAY, gradeOf, iso, type Row } from "./rows.ts";
 import type { FollowUp, LeadKind, Objection, Person, When } from "./types.ts";
 
-// Invented calls, so filters and reports have something to work on. Always labelled "Sample" on screen.
+// Invented calls for the tests only. The app never loads these.
 const FIRST = ["Amit", "Neha", "Rakesh", "Farah", "Suresh", "Kavita", "Pooja", "Manoj", "Shalini", "Deepak", "Asha", "Vivek", "Geeta", "Harish", "Lakshmi", "Omar", "Reena", "Sandeep", "Usha", "Yash"];
 const LAST = ["Verma", "Gupta", "Yadav", "Khan", "Nair", "Joshi", "Singh", "Patel", "Das", "Mishra", "Iyer", "Reddy"];
 /** How good each caller is, out of 100. */
@@ -47,7 +47,7 @@ export function sampleRows(people: Person[], now: number): Row[] {
         weak.includes("respect") && "Pressure", objections.some((o) => o.handled === "poorly") && "Ignored a concern"].filter((t) => typeof t === "string");
       const open = !won && !lost;
       return {
-        key: `${caller}-${i}`, customer: `${pick(FIRST)} ${pick(LAST)}`, caller, floor, at, minutes, dials: 3 + Math.floor(rnd() * 6), lead, leadScore: { hot: 76, warm: 46, cold: 20, not_interested: 4 }[lead] + Math.floor(rnd() * 20), score, grade: gradeOf(score),
+        key: `${caller}-${i}`, id: `${caller}-${i}`, customer: `${pick(FIRST)} ${pick(LAST)}`, caller, floor, at, minutes, dials: 3 + Math.floor(rnd() * 6), lead, leadScore: { hot: 76, warm: 46, cold: 20, not_interested: 4 }[lead] + Math.floor(rnd() * 20), score, grade: gradeOf(score),
         stage: won ? "Won" : lost ? "Lost" : lead === "hot" ? pick(["Interested", "Quote sent"]) : lead === "warm" ? pick(["Contacted", "Interested"]) : "Contacted",
         remark, profession: pick(["Salaried", "Salaried", "Business owner", "Self-employed", "Homemaker", "Government", "Retired", "Not mentioned"]), age: pick(["26-35", "36-45", "36-45", "46-55", "56+", "18-25", "Not mentioned"]),
         city: pick(["Lucknow", "Kanpur", "Delhi", "Jaipur", "Indore", "Patna"]), language: pick(["Hindi + English", "Hindi + English", "Hindi", "English"]),

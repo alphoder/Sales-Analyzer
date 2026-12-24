@@ -20,7 +20,7 @@ export const POST = handler(async (req) => {
     id: crypto.randomUUID(), file: (q.get("file") || "recording").slice(0, 80), mime: /^(audio|video)\/[\w.+-]+$/.test(type) ? type : "application/octet-stream",
     caller: (q.get("caller") || "").trim().slice(0, 60) || "Unassigned", created: Date.now(), calledAt, status: "queued", error: null,
     seconds: 0, language: "", transcribedBy: "", turns: [], silences: null, analysis: null, previousScore: null, lead: null,
-    stage: "New", chat: [], draft: "", alert: null, optedOut: false,
+    stage: "New", chat: [], draft: "", draftOptions: [], alert: null, optedOut: false,
   };
   saveAudio(call.id, bytes);
   state().calls.unshift(call);

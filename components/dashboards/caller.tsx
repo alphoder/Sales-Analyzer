@@ -40,7 +40,6 @@ export function CallerDashboard() {
           {skills.length ? skills.map((s) => <div key={s.name}><div className="row between"><span>{s.name}</span><span className="mute">{s.pct}%</span></div><div className="bar"><i style={{ width: `${s.pct}%` }} /></div></div>) : <p className="mute">Nothing yet. Skills appear after your first analysed call.</p>}
         </div>
       </div>
-      {rows.some((r) => !r.id) && <p className="small mute" style={{ marginTop: 16 }}>The totals and graphs include {rows.filter((r) => !r.id).length} invented sample calls. Everything else is from uploaded calls.</p>}
     </>
   );
 }

@@ -8,7 +8,7 @@ export default function People() {
   const [name, setName] = useState(""), [role, setRole] = useState<Role>("caller"), [saving, setSaving] = useState(false);
   async function save(next: Partial<Person>[], done: string) {
     setSaving(true);
-    try { await post("/api/people", { people: next }); toast(done); return true; } catch (e) { toast((e as Error).message); return false; } finally { setSaving(false); }
+    try { await post("/api/people", { people: next, by: me.id }); toast(done); return true; } catch (e) { toast((e as Error).message); return false; } finally { setSaving(false); }
   }
   const edit = (p: Person, patch: Partial<Person>) => save(people.map((x) => (x.id === p.id ? { ...x, ...patch } : x)), `${p.name} updated.`);
   const options = (Object.keys(ROLES) as Role[]).map((r) => <option key={r} value={r}>{ROLES[r]}</option>);

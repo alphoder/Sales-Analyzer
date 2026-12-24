@@ -1,7 +1,6 @@
 import { gemini, list, obj, oneOf, str, UserError } from "@/lib/gemini";
 import { handler } from "@/lib/http";
 import { iso, stats, team, toRow, type Row } from "@/lib/rows";
-import { sampleRows } from "@/lib/samples";
 import { findCall, state } from "@/lib/store";
 import type { Role } from "@/lib/types";
 
@@ -36,7 +35,7 @@ export const POST = handler(async (req) => {
     const me = s.people.find((p) => p.id === viewer);
     if (!me) throw new UserError("Choose who is asking.");
     const names = me.role === "caller" ? new Set([me.name]) : me.reportsTo ? new Set(team(me.id, s.people).map((p) => p.name)) : null;
-    const rows = [...s.calls.filter((c) => c.status === "done" && c.analysis && c.lead).map((c) => toRow(c, s.people)), ...sampleRows(s.people, new Date().setHours(18, 0, 0, 0))].filter((r) => !names || names.has(r.caller));
+    const rows = s.calls.filter((c) => c.status === "done" && c.analysis && c.lead).map((c) => toRow(c, s.people)).filter((r) => !names || names.has(r.caller));
     if (!rows.length) throw new UserError("There are no analysed calls yet.");
     role = me.role;
     const boss = (r: Row) => s.people.find((p) => p.id === s.people.find((c) => c.name === r.caller)?.reportsTo)?.name ?? "No manager";

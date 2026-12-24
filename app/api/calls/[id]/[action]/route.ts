@@ -1,8 +1,9 @@
 import { after } from "next/server";
+import { BOOKED, openers } from "@/lib/agent";
 import { UserError } from "@/lib/gemini";
 import { handler } from "@/lib/http";
 import { customerReply, processCall, sendMessage } from "@/lib/pipeline";
-import { findCall, removeCall, save, state } from "@/lib/store";
+import { findCall, removeCall, save } from "@/lib/store";
 import { STAGES } from "@/lib/types";
 
 export const POST = handler(async (req, { params }: { params: Promise<{ id: string; action: string }> }) => {
@@ -28,7 +29,7 @@ export const POST = handler(async (req, { params }: { params: Promise<{ id: stri
   } else if (action === "restart") {
     // Demo only: puts the chat back to how it was straight after the call.
     if (!call.analysis) throw new UserError("Wait for the analysis to finish.");
-    Object.assign(call, { chat: [], alert: null, optedOut: false, lead: call.analysis.lead, draft: call.analysis.whatsapp, stage: call.stage === "Interested" ? "Contacted" : call.stage });
+    Object.assign(call, { chat: [], alert: null, optedOut: false, lead: call.analysis.lead, draft: call.analysis.whatsapp, draftOptions: openers(call), analysis: { ...call.analysis, followups: call.analysis.followups.filter((f) => f.line !== BOOKED) }, stage: call.stage === "Interested" ? "Contacted" : call.stage });
     await save();
   } else if (action === "stage") {
     if (!STAGES.includes(body.stage)) throw new UserError("Unknown stage.");
@@ -42,7 +43,7 @@ export const POST = handler(async (req, { params }: { params: Promise<{ id: stri
     if (call.optedOut || (action === "send" && call.lead.category === "not_interested")) throw new UserError("This customer does not want messages.");
     if (action === "reply") await customerReply(call, text);
     else {
-      sendMessage(call, text, body.auto === true && state().autoSend);
+      sendMessage(call, text, body.auto === true && text === call.draft);
       await save();
     }
   } else throw new UserError("Not found.", 404);

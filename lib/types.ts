@@ -21,6 +21,7 @@ export type Intel = {
   person_marks: Mark[]; asks: { line: number; ask: string; answered: "yes" | "partly" | "no"; answer: string }[];
   factors: { id: string; score: number; line: number; reason: string }[]; lead_score: number | null; missing: string[]; to_hot: string; avoid: string;
   person: { style: string; priorities: string; worries: string; decides: string; approach: string }; plan: { step: string; when: string; say: string }[];
+  is_customer?: boolean; // already has a policy with us
   objections: Objection[]; signals: { line: number; why: string }[]; followups: FollowUp[]; transfer: { happened: boolean; to: string };
 };
 /** What the call tells us about the caller. */
@@ -35,11 +36,16 @@ export type Call = {
   status: "queued" | "transcribing" | "analysing" | "done" | "error" | "not_connected";
   seconds: number; language: string; transcribedBy: string; turns: Turn[]; silences: { start: number; seconds: number }[] | null;
   analysis: Analysis | null; previousScore: number | null; lead: Lead | null;
-  stage: string; chat: { from: "caller" | "customer"; text: string; at: number; auto?: boolean; category?: Category; cost?: number }[]; draft: string; alert: string | null; optedOut: boolean;
+  stage: string; chat: { from: "caller" | "customer"; text: string; at: number; auto?: boolean; category?: Category; cost?: number; options?: string[]; read?: Read }[]; draft: string; draftOptions: string[]; alert: string | null; optedOut: boolean;
+  policy?: { plan: string; cover: string; members: number; renews: string }; // set for people who already bought
 };
+/** How the agent understood one customer message, and what it did about it. */
+export type Read = { intent: string; wants: string; move: string; next: string };
 export type Role = "caller" | "manager" | "admin";
 export type Person = { id: string; name: string; role: Role; floor: string; reportsTo: string };
-export type State = { calls: Call[]; rubric: Rule[]; facts: string; people: Person[]; autoSend: boolean };
+/** A manager's edit to the product facts or the scoring rules. It is used only once an admin approves it. */
+export type Change = { id: string; by: string; at: number; status: "waiting" | "approved" | "rejected"; facts?: string; rubric?: Rule[] };
+export type State = { calls: Call[]; rubric: Rule[]; facts: string; people: Person[]; demos?: string[]; changes?: Change[] };
 
 export const ANALYSIS_VERSION = 3;
 export const PASS_MARK = 70;
