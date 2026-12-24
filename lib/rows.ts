@@ -132,3 +132,8 @@ export const team = (id: string, people: Person[]): Person[] => people.filter((p
 export function csv(rows: (string | number)[][]) {
   return "\uFEFF" + rows.map((r) => r.map((v) => { const s = typeof v === "string" && /^[=+\-@\t\r]/.test(v) ? `'${v}` : String(v); return `"${s.replaceAll('"', '""')}"`; }).join(",")).join("\r\n");
 }
+/** A caller sees their own calls, a team lead their team's, and the head manager and admins everything. */
+export function canSee(me: Person, people: Person[], caller: string) {
+  if (me.role === "caller") return caller === me.name;
+  return me.role === "admin" || !me.reportsTo || team(me.id, people).some((p) => p.name === caller);
+}

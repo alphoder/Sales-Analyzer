@@ -9,7 +9,7 @@ export default function Facts() {
   const [text, setText] = useState(mine?.facts ?? facts), [saving, setSaving] = useState(false);
   async function save(e: React.FormEvent) {
     e.preventDefault(); setSaving(true);
-    try { await post("/api/rules", { facts: text, by: me.id }); toast(admin ? "Product facts saved." : "Sent to the admin for approval."); } catch (err) { toast((err as Error).message); }
+    try { await post("/api/rules", { facts: text }); toast(admin ? "Product facts saved." : "Sent to the admin for approval."); } catch (err) { toast((err as Error).message); }
     setSaving(false);
   }
   return (

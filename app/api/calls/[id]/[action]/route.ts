@@ -3,13 +3,14 @@ import { BOOKED, openers } from "@/lib/agent";
 import { UserError } from "@/lib/gemini";
 import { handler } from "@/lib/http";
 import { customerReply, processCall, sendMessage } from "@/lib/pipeline";
-import { findCall, removeCall, save } from "@/lib/store";
+import { canSee } from "@/lib/rows";
+import { findCall, removeCall, save, state } from "@/lib/store";
 import { STAGES } from "@/lib/types";
 
-export const POST = handler(async (req, { params }: { params: Promise<{ id: string; action: string }> }) => {
+export const POST = handler(async (req, { params }: { params: Promise<{ id: string; action: string }> }, { me }) => {
   const { id, action } = await params;
   const call = findCall(id);
-  if (!call) throw new UserError("Call not found.", 404);
+  if (!call || !canSee(me, state().people, call.caller)) throw new UserError("Call not found.", 404);
   const body = await req.json().catch(() => ({}));
 
   if (action === "rescore" || action === "retry") {
@@ -19,6 +20,7 @@ export const POST = handler(async (req, { params }: { params: Promise<{ id: stri
     // A failed analysis keeps its transcript, so do not pay to transcribe twice.
     after(() => processCall(call, call.turns.length > 0));
   } else if (action === "delete") {
+    if (me.role !== "admin") throw new UserError("Only an admin can delete a call.", 403);
     if (["queued", "transcribing", "analysing"].includes(call.status)) throw new UserError("Wait for this call to finish processing.");
     await removeCall(id);
   } else if (action === "followup") {

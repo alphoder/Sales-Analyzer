@@ -12,7 +12,7 @@ export default function Rules() {
   const set = (i: number, patch: object) => setRows(rows.map((r, n) => (n === i ? { ...r, ...patch } : r)));
   async function save(e: React.FormEvent) {
     e.preventDefault(); setSaving(true);
-    try { await post("/api/rules", { rubric: rows, by: me.id }); toast(admin ? "Rules saved. Open a call and re-score it to see the change." : "Sent to the admin for approval."); } catch (err) { toast((err as Error).message); }
+    try { await post("/api/rules", { rubric: rows }); toast(admin ? "Rules saved. Open a call and re-score it to see the change." : "Sent to the admin for approval."); } catch (err) { toast((err as Error).message); }
     setSaving(false);
   }
   return (

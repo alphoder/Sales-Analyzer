@@ -14,12 +14,12 @@ Needs Node 22.18 or newer and `ffmpeg`.
 
 ```bash
 npm install
-cp .env.example .env.local   # then add GEMINI_API_KEY, and SPEAKCOACH_API_KEY for practice links
+cp .env.example .env.local   # then add ADMIN_PASSWORD, GEMINI_API_KEY, and SPEAKCOACH_API_KEY for practice links
 npm run build
 npm start
 ```
 
-Open http://localhost:3210. Six demo customers are already there. To see the AI work, add any `demo/*.mp3` as a new call. The voices, people and company in it are fictional.
+Open http://localhost:3210 and sign in as `Demo Admin` with your `ADMIN_PASSWORD` (at least 10 characters). Then set everyone else's password in Access & Mapping. An admin can view the app as anyone. Six demo customers are already there. To see the AI work, add any `demo/*.mp3` as a new call. The voices, people and company in it are fictional.
 
 Data is kept in `data/state.json`. Set `DATABASE_URL` in `.env.local` to use Postgres instead: the table is made for you and filled from that file the first time. Recordings always stay on the computer they were added from.
 
@@ -35,12 +35,13 @@ Run `npm test` for the scoring checks. Set `TEST_DATABASE_URL` to an empty throw
 - `lib/agent.ts`: customer types, the chat's buttons, lists and call booking, within WhatsApp's limits
 - `lib/waba.ts`: WhatsApp categories and Meta's rates. Check these each quarter
 - `demo/calls.json`: the six invented customers, with their recordings beside it
+- `lib/auth.ts`: passwords, sessions and who may see which call
 - `lib/approvals.ts`: manager changes wait here for an admin
 - `lib/store.ts`: saves everything in `data/`. Delete that folder to reset the demo
 
 ## Before real customer calls
 
-This is a demo. It has no login (the role switch only changes what is shown), WhatsApp is simulated, the six demo customers are invented, the live helper is not connected, and audio goes to Google Gemini. 
+This is a demo. Sign-in is a name and password only, with no second step, WhatsApp is simulated, the six demo customers are invented, the live helper is not connected, and audio goes to Google Gemini. 
 
 ## On Vercel
 

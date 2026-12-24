@@ -1,12 +1,13 @@
 import fs from "node:fs/promises";
 import { UserError } from "@/lib/gemini";
 import { handler } from "@/lib/http";
-import { audioPath, findCall } from "@/lib/store";
+import { canSee } from "@/lib/rows";
+import { audioPath, findCall, state } from "@/lib/store";
 
 /** Supports byte ranges: without them browsers cannot jump to a moment in the recording. */
-export const GET = handler(async (req, { params }: { params: Promise<{ id: string }> }) => {
+export const GET = handler(async (req, { params }: { params: Promise<{ id: string }> }, { me }) => {
   const call = findCall((await params).id);
-  if (!call) throw new UserError("Call not found.", 404);
+  if (!call || !canSee(me, state().people, call.caller)) throw new UserError("Call not found.", 404);
   const file = await fs.readFile(audioPath(call.id)).catch(() => { throw new UserError("This recording is kept on the computer it was added from.", 404); });
   const headers: Record<string, string> = { "Content-Type": call.mime, "X-Content-Type-Options": "nosniff", "Cache-Control": "private, no-store", "Accept-Ranges": "bytes" };
   const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("range") ?? "");

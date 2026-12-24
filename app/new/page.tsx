@@ -2,7 +2,7 @@
 import { Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { iso } from "@/lib/rows";
+import { canSee, iso } from "@/lib/rows";
 import { api, Head, useStore } from "@/components/shell";
 
 export default function New() {
@@ -29,7 +29,7 @@ export default function New() {
           <b>{file ? file.name : "Choose or drop a recording"}</b><span className="small mute">MP3, MP4, WAV or M4A, up to 30 minutes</span>
           <input type="file" accept="audio/*,video/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
         </label>
-        {me.role !== "caller" && <label className="field">Who made the call?<select className="in" name="caller" required defaultValue=""><option value="" disabled>Choose a caller</option>{people.filter((p) => p.role === "caller").map((p) => <option key={p.id}>{p.name}</option>)}</select></label>}
+        {me.role !== "caller" && <label className="field">Who made the call?<select className="in" name="caller" required defaultValue=""><option value="" disabled>Choose a caller</option>{people.filter((p) => p.role === "caller" && canSee(me, people, p.name)).map((p) => <option key={p.id}>{p.name}</option>)}</select></label>}
         <label className="field">When was the call?<input className="in" type="date" name="date" required defaultValue={iso(Date.now())} max={iso(Date.now())} /></label>
         <p className="small mute">The audio is sent to Google Gemini for analysis. Use demo calls only, not real customers.</p>
         <div><button className="btn primary" disabled={sending}>{sending ? "Uploading…" : "Analyse call"}</button></div>

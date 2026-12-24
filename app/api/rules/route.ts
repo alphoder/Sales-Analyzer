@@ -4,9 +4,8 @@ import { UserError } from "@/lib/gemini";
 import { handler } from "@/lib/http";
 import { save, state } from "@/lib/store";
 
-// ponytail: `by` is whoever the page says is using it. It becomes the signed-in user once there is a login.
-export const POST = handler(async (req) => {
-  const body = await req.json().catch(() => ({})), s = state(), by = s.people.find((p) => p.id === body.by);
+export const POST = handler(async (req, _ctx, { me: by }) => {
+  const body = await req.json().catch(() => ({})), s = state();
   let waiting = false;
   try {
     if (body.decide !== undefined) decide(s, by, body.decide, body.approve === true);

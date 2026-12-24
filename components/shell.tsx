@@ -3,13 +3,12 @@ import { ArrowLeftRight, AudioLines, Bell, BookOpen, CalendarCheck, CalendarDays
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, Fragment, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { nameOf, team, toRow, type Filters, type Row } from "@/lib/rows";
+import { nameOf, toRow, type Filters, type Row } from "@/lib/rows";
 import { CALL_TAGS, GOOD_TAGS, LEADS, ROLES, type Call, type LeadKind, type Person, type Role, type State } from "@/lib/types";
-import { serviceSentThisMonth } from "@/lib/waba";
 
 export { nameOf };
 
-// ponytail: roles only change what is shown. There is no login, so add one with server-side checks before real use.
+// What each role is shown. The server checks the same rules in lib/auth.ts, so this is not what keeps data private.
 type NavLink = readonly [href: string, label: string, icon: LucideIcon];
 const FOLLOW: NavLink[] = [["/calendar", "Calendar", CalendarDays], ["/reapproach", "Re-approach", PhoneForwarded], ["/followups", "Follow-ups", CalendarCheck], ["/whatsapp", "WhatsApp", MessageCircle]];
 const STAFF: [string, NavLink[]][] = [
@@ -24,9 +23,10 @@ const NAV: Record<Role, [string, NavLink[]][]> = {
   admin: [["COMPANY", [["/dashboard", "Company Overview", ChartColumn], ["/team", "Managers & Callers", UsersRound], ["/", "All Calls", Mic], ["/leads", "All Leads", Users], ["/insights", "Customer Insights", Lightbulb]]], STAFF[2], ["SYSTEM", [["/approvals", "Approvals", ClipboardCheck], ["/system", "System Health", Server], ["/people", "Access & Mapping", UserCog], ["/recordings", "Recordings", AudioLines]]]],
 };
 const allowed = (role: Role, path: string) =>
-  NAV[role].some(([, links]) => links.some(([href]) => href === path)) || path.startsWith("/calls/");
+  NAV[role].some(([, links]) => links.some(([href]) => href === path)) || path.startsWith("/calls/") || path === "/account";
 
-type Ctx = State & { me: Person; rows: Row[]; serviceSent: number; filters: Filters; setFilters: (f: Filters) => void; refresh: () => Promise<void>; post: (path: string, body?: unknown) => Promise<void>; toast: (t: string) => void };
+type Seen = Pick<State, "calls" | "rubric" | "facts" | "people" | "changes"> & { me: Person; real: Person; serviceSent: number; withPassword?: string[] };
+type Ctx = Seen & { rows: Row[]; filters: Filters; setFilters: (f: Filters) => void; refresh: () => Promise<void>; leave: () => Promise<unknown>; post: (path: string, body?: unknown) => Promise<void>; toast: (t: string) => void };
 const Store = createContext<Ctx | null>(null);
 export const useStore = () => useContext(Store)!;
 
@@ -35,29 +35,31 @@ export const LeadTag = ({ lead }: { lead: LeadKind }) => <span className={`tag $
 
 export const Tags = ({ tags }: { tags: string[] }) => <>{tags.map((t) => <span key={t} className={`tag ${GOOD_TAGS.has(t) ? "good" : CALL_TAGS.includes(t) ? "hot" : ""}`}>{t}</span>)}</>;
 
+class SignedOut extends Error {}
 export async function api<T = unknown>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(path, init).catch(() => { throw new Error("The server is not running."); });
+  const res = await fetch(path, { ...init, headers: { ...init?.headers, "x-view-as": localStorage.viewer ?? "" } }).catch(() => { throw new Error("The server is not running."); });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && path !== "/api/session") { dispatchEvent(new Event("signed-out")); throw new SignedOut(data.error); }
   if (!res.ok) throw new Error(data.error ?? "Something went wrong.");
   return data;
 }
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname(), router = useRouter();
-  const [viewer, setViewer] = useState("");
-  const [state, setState] = useState<State | null>(null);
+  const [state, setState] = useState<Seen | null>(null), [out, setOut] = useState(false);
   const [filters, setFilters] = useState<Filters>({});
   const [msg, setMsg] = useState("");
   const [theme, setTheme] = useState("light");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const toast = useCallback((t: string) => { setMsg(t); clearTimeout(timer.current); timer.current = setTimeout(() => setMsg(""), 5000); }, []);
-  const refresh = useCallback(async () => { try { setState(await api<State>("/api/state")); } catch (e) { toast((e as Error).message); } }, [toast]);
+  const refresh = useCallback(async () => { try { setState(await api<Seen>("/api/state")); setOut(false); } catch (e) { if (!(e instanceof SignedOut)) toast((e as Error).message); } }, [toast]);
   const post = useCallback(async (p: string, body: unknown = {}) => {
     await api(p, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     await refresh();
   }, [refresh]);
 
-  useEffect(() => { refresh(); setTheme(localStorage.theme ?? "light"); setViewer(localStorage.viewer ?? ""); }, [refresh]);
+  useEffect(() => { refresh(); setTheme(localStorage.theme ?? "light"); }, [refresh]);
+  useEffect(() => { const gone = () => { setState(null); setOut(true); }; addEventListener("signed-out", gone); return () => removeEventListener("signed-out", gone); }, []);
   const working = state?.calls.some(busy);
   useEffect(() => { if (!working) return; const t = setInterval(refresh, 1500); return () => clearInterval(t); }, [working, refresh]);
   const pick = (t: string) => {
@@ -68,19 +70,18 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const people = state?.people ?? [];
   // "Manager" opens someone with a team of their own. The head manager sees the whole company and stays in the list.
   const first = (r: Role) => people.find((p) => p.role === r && (r !== "manager" || p.reportsTo)) ?? people.find((p) => p.role === r);
-  const me = people.find((p) => p.id === viewer) ?? first("manager");
+  const me = state?.me, real = state?.real;
   const role = me?.role ?? "manager";
-  const view = (id?: string) => { if (!id) return toast("Nobody has this role yet. Add someone in People & Roles."); localStorage.viewer = id; setViewer(id); setFilters({}); router.push("/dashboard"); };
-  // A caller sees their own calls and a team lead sees their team's. Every page reads from here, so the filter lives in one place.
-  const under = new Set(me?.role === "manager" && me.reportsTo ? team(me.id, people).map((p) => p.name) : []);
-  const mine = (caller: string) => (role === "caller" ? caller === me?.name : role === "admin" || !me?.reportsTo || under.has(caller));
-  const calls = state?.calls.filter((c) => mine(c.caller)) ?? [];
+  const view = async (id?: string) => { if (!id) return toast("Nobody has this role yet. Add someone in Access & Mapping."); localStorage.viewer = id; await refresh(); setFilters({}); router.push("/dashboard"); };
+  const leave = async () => { try { await api("/api/session", { method: "DELETE" }); } catch (e) { return toast((e as Error).message); } delete localStorage.viewer; setState(null); setOut(true); setFilters({}); };
+  const calls = state?.calls ?? []; // the server has already left out what this person may not see
   const done = calls.filter((c) => c.status === "done" && c.lead && c.analysis);
   const rows: Row[] = done.map((c) => toRow(c, people));
   const waiting = state?.changes?.filter((c) => c.status === "waiting").length ?? 0;
   const alerts = done.filter((c) => c.alert);
   const hot = rows.filter((r) => r.lead === "hot").length;
 
+  if (out) return <SignIn done={refresh} />;
   return (
     <div className="shell">
       <aside className="side">
@@ -99,12 +100,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <button key={t} aria-label={`${t} theme`} aria-pressed={theme === t} onClick={() => pick(t)}><Icon size={14} /></button>
             ))}
           </div>
-          <div className="row" style={{ flexWrap: "nowrap" }}><span className="avatar">{me?.name[0]}</span><div style={{ lineHeight: 1.3 }}>{me?.name}<div className="small mute">{ROLES[role]}, demo</div></div></div>
+          <div className="row" style={{ flexWrap: "nowrap" }}><span className="avatar">{me?.name[0]}</span><div style={{ lineHeight: 1.3 }}>{me?.name}<div className="small mute">{real?.id !== me?.id ? `Seen by ${real?.name}` : ROLES[role]}</div></div></div>
+          {state && <div className="row small"><Link href="/account" className="link">Password</Link><button className="link" onClick={leave}>Sign out</button></div>}
         </div>
       </aside>
       <main className="main">
         <div className="top">
-          {me && <div className="view">
+          {me && real?.role === "admin" && <div className="view">
             <div className="tabs" role="group" aria-label="View the app as">
               {(Object.keys(ROLES) as Role[]).map((r) => <button key={r} aria-pressed={r === role} onClick={() => view(first(r)?.id)}>{ROLES[r]}</button>)}
             </div>
@@ -114,14 +116,39 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <Link className={`chip round ${alerts.length ? "ring" : ""}`} href={alerts[0] ? `/calls/${alerts[0].id}` : "/leads"} aria-label={`${alerts.length} alerts`} title={alerts.length ? "Customer needs a call" : "No alerts"}><Bell size={15} /></Link>
           <Link className="chip" href="/leads?lead=hot" aria-label={`${hot} hot leads`} title="Hot leads"><Flame size={15} className="flame" />{hot}</Link>
           <Link className="chip" href="/leads" aria-label={`${rows.length} calls scored`} title="Calls scored"><Phone size={14} />{rows.length}</Link></>
-          <span className="avatar blue" aria-hidden="true">{me?.name[0]}</span>
+          <Link href="/account" className="avatar blue" aria-label="Your account" title="Password and sign out">{me?.name[0]}</Link>
         </div>
         {!state || !me ? <p className="mute">Loading…</p>
-          : allowed(role, path) ? <Store value={{ ...state, calls, me, rows, serviceSent: serviceSentThisMonth(state.calls, Date.now()), filters, setFilters, refresh, post, toast }}><Fragment key={me.id}>{children}</Fragment></Store>
+          : allowed(role, path) ? <Store value={{ ...state, rows, filters, setFilters, refresh, leave, post, toast }}><Fragment key={me.id}>{children}</Fragment></Store>
           : <><Head title="Not in this view" sub={`This page is not part of the ${ROLES[role].toLowerCase()} view.`} /><Link className="btn primary" href="/dashboard">Go to dashboard</Link></>}
       </main>
       <div id="toast" role="status">{msg}</div>
     </div>
+  );
+}
+
+function SignIn({ done }: { done: () => Promise<void> }) {
+  const [error, setError] = useState(""), [busy, setBusy] = useState(false);
+  async function go(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault(); setBusy(true); setError("");
+    const f = new FormData(e.currentTarget);
+    try {
+      await api("/api/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: f.get("name"), password: f.get("password") }) });
+      delete localStorage.viewer;
+      await done();
+    } catch (err) { setError((err as Error).message); }
+    setBusy(false);
+  }
+  return (
+    <main className="signin"><form className="card stack" onSubmit={go}>
+      <span className="tile"><Mic size={20} /></span>
+      <div><h1>Sales Analyzer</h1><p className="mute">Sign in with your name and password.</p></div>
+      <label className="field">Name<input className="in" name="name" required maxLength={60} autoComplete="username" autoFocus /></label>
+      <label className="field">Password<input className="in" type="password" name="password" required maxLength={200} autoComplete="current-password" /></label>
+      {error && <p role="alert" className="wrong">{error}</p>}
+      <button className="btn primary" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+      <p className="small mute">Forgot your password? Ask an admin to set a new one.</p>
+    </form></main>
   );
 }
 

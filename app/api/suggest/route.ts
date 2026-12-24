@@ -1,6 +1,7 @@
+import { visibleCalls } from "@/lib/auth";
 import { gemini, list, obj, oneOf, str, UserError } from "@/lib/gemini";
 import { handler } from "@/lib/http";
-import { iso, stats, team, toRow, type Row } from "@/lib/rows";
+import { canSee, iso, stats, toRow, type Row } from "@/lib/rows";
 import { findCall, state } from "@/lib/store";
 import type { Role } from "@/lib/types";
 
@@ -21,21 +22,19 @@ ${groups.join("\n")}`;
 }
 
 /** What to do next, for one customer, one caller or a whole team. */
-export const POST = handler(async (req) => {
-  const { call: id, viewer } = await req.json().catch(() => ({}));
+export const POST = handler(async (req, _ctx, { me }) => {
+  const { call: id } = await req.json().catch(() => ({}));
   const s = state(), today = iso(Date.now());
   let about: string, who: string, role: Role = "manager";
   if (id) {
     const c = findCall(String(id));
-    if (!c?.analysis) throw new UserError("Wait for the analysis to finish.");
+    if (!c || !canSee(me, s.people, c.caller)) throw new UserError("Call not found.", 404);
+    if (!c.analysis) throw new UserError("Wait for the analysis to finish.");
     const { summary, factors, objections, asks, person, person_marks, missing, followups } = c.analysis;
     who = `the caller ${c.caller}, about one customer. Each suggestion must move this customer closer to buying`;
     about = JSON.stringify({ stage: c.stage, lead: c.lead, alert: c.alert, optedOut: c.optedOut, summary, factors, objections, asks, person, person_marks, missing, followups, whatsapp_chat: c.chat.slice(-12).map((m) => `${m.from}: ${m.text}`) });
   } else {
-    const me = s.people.find((p) => p.id === viewer);
-    if (!me) throw new UserError("Choose who is asking.");
-    const names = me.role === "caller" ? new Set([me.name]) : me.reportsTo ? new Set(team(me.id, s.people).map((p) => p.name)) : null;
-    const rows = s.calls.filter((c) => c.status === "done" && c.analysis && c.lead).map((c) => toRow(c, s.people)).filter((r) => !names || names.has(r.caller));
+    const rows = visibleCalls(s, me).filter((c) => c.status === "done" && c.analysis && c.lead).map((c) => toRow(c, s.people));
     if (!rows.length) throw new UserError("There are no analysed calls yet.");
     role = me.role;
     const boss = (r: Row) => s.people.find((p) => p.id === s.people.find((c) => c.name === r.caller)?.reportsTo)?.name ?? "No manager";

@@ -45,7 +45,9 @@ export type Role = "caller" | "manager" | "admin";
 export type Person = { id: string; name: string; role: Role; floor: string; reportsTo: string };
 /** A manager's edit to the product facts or the scoring rules. It is used only once an admin approves it. */
 export type Change = { id: string; by: string; at: number; status: "waiting" | "approved" | "rejected"; facts?: string; rubric?: Rule[] };
-export type State = { calls: Call[]; rubric: Rule[]; facts: string; people: Person[]; demos?: string[]; changes?: Change[] };
+export type State = { calls: Call[]; rubric: Rule[]; facts: string; people: Person[]; demos?: string[]; changes?: Change[];
+  /** Never sent to the browser. */
+  auth?: { secret: string; pass: Record<string, string> }; tries?: Record<string, { n: number; until: number }> };
 
 export const ANALYSIS_VERSION = 3;
 export const PASS_MARK = 70;

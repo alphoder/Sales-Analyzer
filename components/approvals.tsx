@@ -18,11 +18,11 @@ export function ChangeStatus({ kind }: { kind: "facts" | "rubric" }) {
 }
 
 export function Approvals() {
-  const { changes = [], facts, rubric, me, post, toast } = useStore(), [busy, setBusy] = useState("");
+  const { changes = [], facts, rubric, post, toast } = useStore(), [busy, setBusy] = useState("");
   const waiting = changes.filter((c) => c.status === "waiting"), done = changes.filter((c) => c.status !== "waiting");
   const decide = async (c: Change, approve: boolean) => {
     setBusy(c.id);
-    try { await post("/api/rules", { decide: c.id, approve, by: me.id }); toast(approve ? `${what(c)} updated.` : "Change rejected. Nothing was updated."); } catch (e) { toast((e as Error).message); }
+    try { await post("/api/rules", { decide: c.id, approve }); toast(approve ? `${what(c)} updated.` : "Change rejected. Nothing was updated."); } catch (e) { toast((e as Error).message); }
     setBusy("");
   };
   return (

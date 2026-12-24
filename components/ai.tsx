@@ -10,7 +10,7 @@ export function AiNext({ call }: { call?: string }) {
   const { me, toast } = useStore(), [advice, setAdvice] = useState<Advice | null>(null), [busy, setBusy] = useState(false);
   const ask = async () => {
     setBusy(true);
-    try { setAdvice(await api<Advice>("/api/suggest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ call, viewer: me.id }) })); } catch (e) { toast((e as Error).message); } finally { setBusy(false); }
+    try { setAdvice(await api<Advice>("/api/suggest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ call }) })); } catch (e) { toast((e as Error).message); } finally { setBusy(false); }
   };
   return (
     <section className="ai noprint" aria-busy={busy}>
